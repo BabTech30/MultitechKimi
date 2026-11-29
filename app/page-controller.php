@@ -134,6 +134,17 @@ switch ($type) {
         ]);
         break;
 
+    case 'cases':
+        render_page('pages/cases', [
+            'meta' => [
+                'title' => "Réalisations : chantiers à Montpellier et alentours | $brand",
+                'description' => "Fuites, débouchages, pannes de chauffage, remises en état : des chantiers réels de $brand à Montpellier, Lattes et sur le littoral, avec photos avant/après.",
+                'path' => $path,
+            ],
+            'crumbs' => ['Accueil' => '/', 'Réalisations' => $path],
+        ]);
+        break;
+
     case 'about':
         render_page('pages/about', [
             'meta' => [

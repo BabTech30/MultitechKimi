@@ -4,6 +4,7 @@
   <p class="muted">Reçue le <?= e(fr_date((int) $lead['created_at'])) ?> · <span class="status status--<?= e($lead['status']) ?>"><?= e(LEAD_STATUSES[$lead['status']] ?? $lead['status']) ?></span><?= $lead['urgency'] === 'urgent' ? ' <span class="status status--urgent">Urgent</span>' : '' ?></p></div>
   <div class="head__actions">
     <a class="btn" href="tel:<?= e($tel) ?>"><?= icon('phone') ?> Appeler</a>
+    <a class="btn btn--ghost" href="https://wa.me/<?= e(wa_number($lead['phone'])) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> WhatsApp</a>
     <?php if ($lead['email'] !== ''): ?><a class="btn btn--ghost" href="mailto:<?= e($lead['email']) ?>"><?= icon('mail') ?> Écrire</a><?php endif; ?>
   </div>
 </header>
@@ -43,6 +44,17 @@
       </label>
       <button class="btn" type="submit">Enregistrer</button>
     </form>
+    <?php if ($lead['status'] === 'gagne'): ?>
+    <hr>
+    <h3>Demander un avis</h3>
+    <?php if (cfg('google_review_url')): $msg = 'Bonjour, merci de votre confiance. Si vous êtes satisfait de l\'intervention, votre avis en deux minutes nous aiderait beaucoup : ' . cfg('google_review_url') . ' — ' . cfg('owner_first') . ', ' . cfg('brand'); ?>
+    <p class="muted">Le chantier est gagné : c'est le bon moment. Le message est prérempli, vous pouvez le modifier avant l'envoi.</p>
+    <p><a class="btn btn--ghost" href="https://wa.me/<?= e(wa_number($lead['phone'])) ?>?text=<?= rawurlencode($msg) ?>" target="_blank" rel="noopener"><?= icon('star') ?> Par WhatsApp</a>
+       <a class="btn btn--ghost" href="sms:<?= e($tel) ?>?&amp;body=<?= rawurlencode($msg) ?>"><?= icon('mail') ?> Par SMS</a></p>
+    <?php else: ?>
+    <p class="muted">Renseignez l'adresse d'avis de votre fiche Google dans <code>app/config.php</code> (ligne « google_review_url ») : un bouton apparaîtra ici pour envoyer la demande d'avis en un clic.</p>
+    <?php endif; ?>
+    <?php endif; ?>
     <hr>
     <form method="post" data-confirm="Supprimer définitivement cette demande ?">
       <?= csrf_field() ?>

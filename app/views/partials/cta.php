@@ -7,6 +7,7 @@
     </div>
     <div class="cta-band__actions">
       <a class="btn btn--call btn--lg" href="<?= e(tel_href()) ?>"><?= icon('phone') ?> <?= e(cfg('phone_display')) ?></a>
+      <?php if (wa_enabled()): ?><a class="btn btn--wa btn--lg" href="<?= e(wa_href()) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> WhatsApp</a><?php endif; ?>
       <a class="btn btn--light btn--lg" href="<?= !empty($ctaPro) ? '/contact?profil=pro' : '/contact' ?>"><?= !empty($ctaPro) ? 'Ouvrir un compte pro' : 'Demander un devis' ?></a>
     </div>
   </div>

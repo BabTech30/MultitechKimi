@@ -82,6 +82,8 @@ mark { background: #fff3c4; padding: 0 .3em; border-radius: 4px; }
 .btn--block { display: flex; width: 100%; margin-bottom: .6rem; }
 .btn--call { background: var(--amber); color: #1f1500; }
 .btn--call:hover { background: var(--amber-dark); color: #1f1500; }
+.btn--wa { background: #25d366; color: #06301a; }
+.btn--wa:hover { background: #1fb858; color: #06301a; }
 .btn--primary { background: var(--green-600); color: #fff; }
 .btn--primary:hover { background: var(--green-900); color: #fff; }
 .btn--light { background: #fff; color: var(--green-700); }
@@ -113,6 +115,8 @@ mark { background: #fff3c4; padding: 0 .3em; border-radius: 4px; }
 .byline { font-size: .9rem; color: #c7e3d9; margin: 0; }
 .byline a { color: #fff; }
 
+.wa-line { margin: 1rem 0 0; font-size: .97rem; color: #cfe3db; }
+.wa-line a { color: #fff; font-weight: 700; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.6rem 0 0; }
 .chips li { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; padding: .32rem .8rem; font-size: .88rem; color: #fff; }
 
@@ -195,6 +199,32 @@ a.card--accent:hover { color: #dcefe8; }
 .pain p { margin: 0; color: var(--text); }
 .pain .ico { color: var(--green-600); }
 .pains { margin-top: 1.4rem; }
+
+/* Réalisations et avis ----------------------------------------------------- */
+.cases { margin-top: 1.6rem; }
+.cases--full { display: grid; gap: 2rem; margin-top: 0; }
+.case { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.case__photos { display: grid; gap: 2px; background: var(--line); }
+.case__photos--2 { grid-template-columns: 1fr 1fr; }
+.case figure { margin: 0; position: relative; }
+.case img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.case figcaption { position: absolute; left: .5rem; top: .5rem; background: rgba(11, 42, 33, .85); color: #fff; font-size: .75rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; }
+.case__body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+.case__body h3 { margin: .2rem 0 0; }
+.case__body p { margin: 0; color: var(--muted); }
+.case dl { margin: .3rem 0; display: grid; gap: .2rem; }
+.case dt { font-weight: 700; color: var(--ink); margin-top: .5rem; }
+.case dd { margin: 0; }
+.cases + .center, .reviews + .center { margin-top: 1.4rem; }
+.reviews { margin-top: 1.4rem; }
+.review { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; display: flex; flex-direction: column; gap: .9rem; }
+.review blockquote { margin: 0; }
+.review blockquote p { margin: 0; }
+.review figcaption { margin-top: auto; display: flex; flex-direction: column; font-size: .92rem; }
+.review figcaption strong { color: var(--ink); }
+.review figcaption small { color: var(--muted); }
+.rating { display: inline-block; font-size: .95rem; font-weight: 600; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+.rating .ico { color: var(--amber-dark); }
 
 /* Contenu rédactionnel ---------------------------------------------------- */
 .layout-aside { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
@@ -316,8 +346,8 @@ a.card--accent:hover { color: #dcefe8; }
   .panel--sticky { position: static; }
   .sidebar { order: 2; }
   body { padding-bottom: 68px; }
-  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15, 61, 48, .1); }
-  .mobile-bar .btn { padding: .72rem .5rem; }
+  .mobile-bar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15, 61, 48, .1); }
+  .mobile-bar .btn { padding: .72rem .3rem; font-size: .92rem; gap: .35rem; }
 }
 
 @media (max-width: 560px) {

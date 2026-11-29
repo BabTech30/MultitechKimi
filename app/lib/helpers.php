@@ -56,6 +56,31 @@ function tel_href(): string
     return 'tel:' . cfg('phone_e164');
 }
 
+function wa_enabled(): bool
+{
+    return (string) cfg('whatsapp_e164', '') !== '';
+}
+
+/** Lien WhatsApp vers l'entreprise, avec un message déjà commencé. */
+function wa_href(string $about = ''): string
+{
+    $text = 'Bonjour, je vous contacte depuis le site ' . cfg('brand') . ($about !== '' ? ' au sujet de : ' . $about : '') . '. ';
+    return 'https://wa.me/' . preg_replace('/\D/', '', (string) cfg('whatsapp_e164')) . '?text=' . rawurlencode($text);
+}
+
+/** Convertit un numéro saisi par un client (06…, +33…, 0033…) au format attendu par WhatsApp. */
+function wa_number(string $phone): string
+{
+    $digits = preg_replace('/\D/', '', $phone);
+    if (str_starts_with($digits, '00')) {
+        return substr($digits, 2);
+    }
+    if (strlen($digits) === 10 && $digits[0] === '0') {
+        return '33' . substr($digits, 1);
+    }
+    return $digits;
+}
+
 function price(string $key): string
 {
     $p = cfg('prices.' . $key);
@@ -104,6 +129,8 @@ function json_out(array $payload, int $status = 200): void
 function icon(string $name, string $class = 'ico'): string
 {
     static $paths = [
+        'chat'     => '<path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.600A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/>',
+        'star'     => '<path d="m12 3 2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.900z"/>',
         'phone'    => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
         'drop'     => '<path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.800 6-11 6-11z"/>',
         'flame'    => '<path d="M12 3c1 3 4 4.500 4 9a4 4 0 0 1-8 0c0-1.500.500-2.500 1-3.500C9.500 10 11 9 12 3z"/><path d="M12 21a7 7 0 0 0 7-7"/><path d="M5 14a7 7 0 0 0 7 7"/>',

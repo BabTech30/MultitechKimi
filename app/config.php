@@ -25,6 +25,8 @@ return [
     'phone_display' => '06 49 95 52 98',
     'phone_e164'    => '+33649955298',
     'email'         => 'babferrer@icloud.com',
+    // WhatsApp : même numéro que le téléphone. Laissez '' pour retirer les boutons WhatsApp du site.
+    'whatsapp_e164' => '+33649955298',
     'address'       => [
         'street'   => '18 plan de New York',
         'postcode' => '34970',
@@ -42,6 +44,15 @@ return [
     'google_business_url' => '',
     'google_review_url'   => '',
     'social'              => [],     // ex. ['https://www.facebook.com/…', 'https://www.linkedin.com/…']
+
+    // --- Avis clients : UNIQUEMENT des avis réels, recopiés tels quels ---------
+    // Tant que la liste est vide, aucun bloc « avis » ne s'affiche sur le site.
+    // Exemple d'entrée :
+    //   ['author' => 'Claire M.', 'role' => 'Gestionnaire de copropriété, Montpellier',
+    //    'text' => 'Texte exact de l\'avis…', 'date' => '2026-12', 'source' => 'Google'],
+    'reviews' => [],
+    // Note moyenne et nombre d'avis de la fiche Google, ex. ['value' => 4.9, 'count' => 23]. null = non affiché.
+    'rating'  => null,
 
     // --- Preuves de confiance (uniquement ce qui est réel et vérifiable) ----
     'certifications' => [

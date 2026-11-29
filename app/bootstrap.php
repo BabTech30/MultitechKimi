@@ -65,6 +65,9 @@ function page_registry(): array
     foreach (content('guides') as $slug => $g) {
         $pages['/guides/' . $slug] = ['guide', $slug, 0.6];
     }
+    if (content('cases')) {
+        $pages['/realisations'] = ['cases', null, 0.7];
+    }
     $pages['/a-propos'] = ['about', null, 0.5];
     $pages['/contact'] = ['contact', null, 0.8];
     $pages['/mentions-legales'] = ['legal', null, 0.1];

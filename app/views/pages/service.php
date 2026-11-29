@@ -41,6 +41,7 @@ $formTypeGuess = 'particulier';
         <h2>Besoin d'aide maintenant ?</h2>
         <p>Urgences <?= e(cfg('availability')) ?>. Délais indicatifs : <?php $d = []; foreach (cfg('delays') as $city => $delay) { $d[] = e($delay) . ' à ' . e($city); } echo implode(', ', $d); ?>.</p>
         <a class="btn btn--call btn--block" href="<?= e(tel_href()) ?>"><?= icon('phone') ?> <?= e(cfg('phone_display')) ?></a>
+        <?php if (wa_enabled()): ?><a class="btn btn--wa btn--block" href="<?= e(wa_href(mb_strtolower($s['nav']))) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Photo par WhatsApp</a><?php endif; ?>
         <a class="btn btn--primary btn--block" href="#demande">Formulaire de demande</a>
         <hr>
         <p class="panel__title">Qualifications</p>

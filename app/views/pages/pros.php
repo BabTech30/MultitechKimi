@@ -14,6 +14,7 @@
       <h2>Ce que vous obtenez</h2>
       <ul class="checklist">
         <li><?= icon('check', 'ico ico--sm') ?> Astreinte <?= e(cfg('availability')) ?></li>
+        <li><?= icon('check', 'ico ico--sm') ?> Vos urgences traitées en priorité</li>
         <li><?= icon('check', 'ico ico--sm') ?> Compte rendu avec photos avant/après</li>
         <li><?= icon('check', 'ico ico--sm') ?> Grille tarifaire convenue à l'avance</li>
         <li><?= icon('check', 'ico ico--sm') ?> Facturation regroupée par immeuble ou par lot</li>
@@ -77,6 +78,9 @@
     </aside>
   </div>
 </section>
+
+<?= view('partials/reviews') ?>
+<?= view('partials/cases', ['limit' => 3]) ?>
 
 <section class="section section--alt">
   <div class="container container--narrow">

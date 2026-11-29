@@ -26,11 +26,12 @@
       uc: q.get('utm_campaign') || ''
     });
 
-    // Clics sur le téléphone et l'e-mail : ce sont les vraies conversions.
+    // Clics sur le téléphone, WhatsApp et l'e-mail : ce sont les vraies conversions.
     document.addEventListener('click', function (ev) {
-      var link = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      var link = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me/"]');
       if (link) {
-        send({ e: link.getAttribute('href').indexOf('tel:') === 0 ? 'tel' : 'email', p: path });
+        var href = link.getAttribute('href');
+        send({ e: href.indexOf('tel:') === 0 ? 'tel' : (href.indexOf('wa.me/') !== -1 ? 'whatsapp' : 'email'), p: path });
       }
     });
   }

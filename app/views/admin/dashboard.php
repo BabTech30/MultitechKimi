@@ -13,10 +13,10 @@ $maxChannel = max(array_merge([1], array_column($sources['channels'], 'visitors'
 
 <section class="tiles">
   <?= view('admin/_tile', ['label' => 'Visiteurs', 'value' => fr_number($kpis['visitors']), 'delta' => stats_delta($kpis['visitors'], $prev['visitors']), 'hint' => 'Personnes différentes par jour']) ?>
-  <?= view('admin/_tile', ['label' => 'Clics sur le téléphone', 'value' => fr_number($kpis['tel']), 'delta' => stats_delta($kpis['tel'], $prev['tel']), 'hint' => 'Appels lancés depuis le site']) ?>
+  <?= view('admin/_tile', ['label' => 'Appels et WhatsApp', 'value' => fr_number($kpis['calls']), 'delta' => stats_delta($kpis['calls'], $prev['calls']), 'hint' => fr_number($kpis['tel']) . ' appel' . ($kpis['tel'] > 1 ? 's' : '') . ' · ' . fr_number($kpis['whatsapp']) . ' WhatsApp']) ?>
   <?= view('admin/_tile', ['label' => 'Demandes reçues', 'value' => fr_number($kpis['leads']), 'delta' => stats_delta($kpis['leads'], $prev['leads']), 'hint' => 'Formulaires envoyés']) ?>
   <?= view('admin/_tile', ['label' => 'Dont professionnels', 'value' => fr_number($kpis['leads_pro']), 'hint' => 'Syndics, bailleurs, agences']) ?>
-  <?= view('admin/_tile', ['label' => 'Taux de contact', 'value' => fr_number($kpis['rate'], 1) . ' %', 'hint' => 'Appels + demandes ÷ visiteurs']) ?>
+  <?= view('admin/_tile', ['label' => 'Taux de contact', 'value' => fr_number($kpis['rate'], 1) . ' %', 'hint' => 'Appels, WhatsApp et demandes ÷ visiteurs']) ?>
   <?= view('admin/_tile', ['label' => 'Chiffre gagné', 'value' => fr_number($kpis['won']) . ' €', 'hint' => 'Demandes marquées « Gagné »']) ?>
 </section>
 
@@ -26,7 +26,7 @@ $maxChannel = max(array_merge([1], array_column($sources['channels'], 'visitors'
     <?= svg_daily_bars(array_map(static fn($d) => $d['visitors'], $daily), '#0e9f72', 'visiteurs') ?>
   </div>
   <div class="card">
-    <h2>Contacts par jour <small>appels + demandes</small></h2>
+    <h2>Contacts par jour <small>appels, WhatsApp et demandes</small></h2>
     <?= svg_daily_bars(array_map(static fn($d) => $d['contacts'], $daily), '#c2700a', 'contacts') ?>
   </div>
 </section>
@@ -58,7 +58,7 @@ $maxChannel = max(array_merge([1], array_column($sources['channels'], 'visitors'
     <p class="empty">Pas encore de données.</p>
     <?php else: ?>
     <table class="table">
-      <thead><tr><th>Page</th><th class="num">Visiteurs</th><th class="num">Appels</th><th class="num">Demandes</th></tr></thead>
+      <thead><tr><th>Page</th><th class="num">Visiteurs</th><th class="num" title="Clics sur le téléphone et sur WhatsApp">Appels</th><th class="num">Demandes</th></tr></thead>
       <tbody>
         <?php foreach ($pages as $p): ?>
         <tr><td><a href="<?= e($p['path']) ?>" target="_blank" rel="noopener"><?= e($p['path']) ?></a></td><td class="num"><?= fr_number($p['visitors']) ?></td><td class="num"><?= fr_number($p['tel']) ?></td><td class="num"><?= fr_number($p['form']) ?></td></tr>

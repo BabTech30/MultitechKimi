@@ -40,12 +40,14 @@ function stats_kpis(string $from, string $to): array
         'visitors' => stats_scalar('SELECT COUNT(DISTINCT visitor) FROM pageviews WHERE day BETWEEN ? AND ?', [$from, $to]),
         'views'    => stats_scalar('SELECT COUNT(*) FROM pageviews WHERE day BETWEEN ? AND ?', [$from, $to]),
         'tel'      => stats_scalar("SELECT COUNT(*) FROM events WHERE type = 'tel' AND day BETWEEN ? AND ?", [$from, $to]),
+        'whatsapp' => stats_scalar("SELECT COUNT(*) FROM events WHERE type = 'whatsapp' AND day BETWEEN ? AND ?", [$from, $to]),
         'email'    => stats_scalar("SELECT COUNT(*) FROM events WHERE type = 'email' AND day BETWEEN ? AND ?", [$from, $to]),
         'leads'    => stats_scalar('SELECT COUNT(*) FROM leads WHERE created_at BETWEEN ? AND ?', [$tsFrom, $tsTo]),
         'leads_pro' => stats_scalar("SELECT COUNT(*) FROM leads WHERE client_type <> 'particulier' AND created_at BETWEEN ? AND ?", [$tsFrom, $tsTo]),
         'won'      => stats_scalar("SELECT COALESCE(SUM(amount), 0) FROM leads WHERE status = 'gagne' AND created_at BETWEEN ? AND ?", [$tsFrom, $tsTo]),
     ];
-    $k['contacts'] = $k['tel'] + $k['leads'];
+    $k['calls'] = $k['tel'] + $k['whatsapp'];
+    $k['contacts'] = $k['calls'] + $k['leads'];
     $k['rate'] = $k['visitors'] > 0 ? 100 * $k['contacts'] / $k['visitors'] : 0.0;
     return $k;
 }
@@ -62,7 +64,7 @@ function stats_daily(string $from, string $to): array
             $days[$r['day']]['visitors'] = (int) $r['n'];
         }
     }
-    foreach (stats_rows("SELECT day, COUNT(*) AS n FROM events WHERE type IN ('tel', 'form') AND day BETWEEN ? AND ? GROUP BY day", [$from, $to]) as $r) {
+    foreach (stats_rows("SELECT day, COUNT(*) AS n FROM events WHERE type IN ('tel', 'whatsapp', 'form') AND day BETWEEN ? AND ? GROUP BY day", [$from, $to]) as $r) {
         if (isset($days[$r['day']])) {
             $days[$r['day']]['contacts'] = (int) $r['n'];
         }
@@ -70,18 +72,20 @@ function stats_daily(string $from, string $to): array
     return $days;
 }
 
-/** Pages classées par visiteurs, avec les appels et demandes qu'elles ont générés. */
+/** Pages classées par visiteurs, avec les appels (téléphone + WhatsApp) et demandes qu'elles ont générés. */
 function stats_pages(string $from, string $to, int $limit = 12): array
 {
     $pages = [];
     foreach (stats_rows('SELECT path, COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors FROM pageviews WHERE day BETWEEN ? AND ? GROUP BY path ORDER BY visitors DESC', [$from, $to]) as $r) {
         $pages[$r['path']] = ['path' => $r['path'], 'views' => (int) $r['views'], 'visitors' => (int) $r['visitors'], 'tel' => 0, 'form' => 0];
     }
-    foreach (stats_rows("SELECT path, type, COUNT(*) AS n FROM events WHERE type IN ('tel', 'form') AND day BETWEEN ? AND ? GROUP BY path, type", [$from, $to]) as $r) {
+    foreach (stats_rows("SELECT path, type, COUNT(*) AS n FROM events WHERE type IN ('tel', 'whatsapp', 'form') AND day BETWEEN ? AND ? GROUP BY path, type", [$from, $to]) as $r) {
         if (!isset($pages[$r['path']])) {
             $pages[$r['path']] = ['path' => $r['path'], 'views' => 0, 'visitors' => 0, 'tel' => 0, 'form' => 0];
         }
-        $pages[$r['path']][$r['type']] = (int) $r['n'];
+        // Appels et WhatsApp sont regroupés : ce sont deux façons de vous joindre tout de suite.
+        $column = $r['type'] === 'form' ? 'form' : 'tel';
+        $pages[$r['path']][$column] += (int) $r['n'];
     }
     return array_slice(array_values($pages), 0, $limit);
 }

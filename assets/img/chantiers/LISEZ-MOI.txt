@@ -1,0 +1,4 @@
+Déposez ici les photos de chantiers (JPEG, 1600 pixels de large au maximum, moins de 400 Ko si possible).
+Nommez-les simplement, sans accent ni espace : colonne-port-marianne-avant.jpg, colonne-port-marianne-apres.jpg…
+Puis décrivez le chantier dans app/content/cases.php : la page « Réalisations » se crée toute seule.
+Ne publiez pas de photo montrant un visage, une plaque d'immatriculation ou un nom sur une boîte aux lettres.

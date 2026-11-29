@@ -20,6 +20,7 @@ $isPro = ($_GET['profil'] ?? '') === 'pro';
         <h2>Nous joindre</h2>
         <ul class="contact-list">
           <li><?= icon('phone') ?><div><strong>Téléphone</strong><a href="<?= e(tel_href()) ?>"><?= e(cfg('phone_display')) ?></a><small>Urgences <?= e(cfg('availability')) ?></small></div></li>
+          <?php if (wa_enabled()): ?><li><?= icon('chat') ?><div><strong>WhatsApp</strong><a href="<?= e(wa_href()) ?>" target="_blank" rel="noopener">Envoyer un message ou une photo</a><small>Pratique pour montrer la panne avant notre venue</small></div></li><?php endif; ?>
           <li><?= icon('mail') ?><div><strong>E-mail</strong><a href="mailto:<?= e(cfg('email')) ?>"><?= e(cfg('email')) ?></a><small>Devis et demandes non urgentes</small></div></li>
           <li><?= icon('pin') ?><div><strong>Adresse</strong><span><?= e($a['street']) ?><br><?= e($a['postcode'] . ' ' . $a['city']) ?></span><small>Interventions sur site uniquement</small></div></li>
         </ul>

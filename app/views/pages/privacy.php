@@ -13,7 +13,10 @@
     </ul>
 
     <h2>Mesure d'audience sans cookie</h2>
-    <p>Nous mesurons la fréquentation du site avec un outil développé pour ce site et hébergé sur le même serveur. Il ne dépose <strong>aucun cookie</strong>, n'enregistre <strong>pas votre adresse IP</strong> et ne transmet rien à un tiers. Chaque visite est comptée grâce à une empreinte anonyme recalculée chaque jour, ce qui rend impossible le suivi d'une personne d'un jour à l'autre ou d'un site à l'autre. Sont enregistrés : la page consultée, le site de provenance, le type d'appareil et les clics sur le numéro de téléphone.</p>
+    <p>Nous mesurons la fréquentation du site avec un outil développé pour ce site et hébergé sur le même serveur. Il ne dépose <strong>aucun cookie</strong>, n'enregistre <strong>pas votre adresse IP</strong> et ne transmet rien à un tiers. Chaque visite est comptée grâce à une empreinte anonyme recalculée chaque jour, ce qui rend impossible le suivi d'une personne d'un jour à l'autre ou d'un site à l'autre. Sont enregistrés : la page consultée, le site de provenance, le type d'appareil et les clics sur le numéro de téléphone, sur WhatsApp et sur l'adresse e-mail.</p>
+
+    <h2>WhatsApp</h2>
+    <p>Les boutons WhatsApp ouvrent l'application du même nom, éditée par la société Meta. Rien ne lui est transmis tant que vous ne cliquez pas ; si vous nous écrivez par ce moyen, vos messages et votre numéro sont traités par WhatsApp selon ses propres conditions. Vous pouvez toujours préférer le téléphone, l'e-mail ou le formulaire.</p>
 
     <h2>Cookies</h2>
     <p>Le site public ne dépose aucun cookie. Aucun bandeau de consentement n'est donc nécessaire.</p>

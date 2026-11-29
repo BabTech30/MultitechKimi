@@ -11,7 +11,7 @@ $totalDevices = max(1, array_sum(array_column($devices, 'visitors')));
   <?= view('admin/_tile', ['label' => 'Visiteurs', 'value' => fr_number($kpis['visitors']), 'hint' => 'Personnes différentes par jour']) ?>
   <?= view('admin/_tile', ['label' => 'Pages vues', 'value' => fr_number($kpis['views']), 'hint' => $kpis['visitors'] ? fr_number($kpis['views'] / $kpis['visitors'], 1) . ' pages par visiteur' : '']) ?>
   <?= view('admin/_tile', ['label' => 'Clics téléphone', 'value' => fr_number($kpis['tel']), 'hint' => 'Appels lancés depuis le site']) ?>
-  <?= view('admin/_tile', ['label' => 'Clics e-mail', 'value' => fr_number($kpis['email']), 'hint' => "Ouvertures de l'e-mail"]) ?>
+  <?= view('admin/_tile', ['label' => 'Clics WhatsApp', 'value' => fr_number($kpis['whatsapp']), 'hint' => fr_number($kpis['email']) . ' clic' . ($kpis['email'] > 1 ? 's' : '') . ' sur l\'e-mail']) ?>
 </section>
 
 <section class="card">
@@ -61,7 +61,7 @@ $totalDevices = max(1, array_sum(array_column($devices, 'visitors')));
   <?php if (!$pages): ?><p class="empty">Pas encore de données.</p><?php else: ?>
   <div class="scroll">
   <table class="table">
-    <thead><tr><th>Page</th><th class="num">Visiteurs</th><th class="num">Pages vues</th><th class="num">Appels</th><th class="num">Demandes</th><th class="num">Taux de contact</th></tr></thead>
+    <thead><tr><th>Page</th><th class="num">Visiteurs</th><th class="num">Pages vues</th><th class="num" title="Clics sur le téléphone et sur WhatsApp">Appels</th><th class="num">Demandes</th><th class="num">Taux de contact</th></tr></thead>
     <tbody>
       <?php foreach ($pages as $p): ?>
       <tr><td><a href="<?= e($p['path']) ?>" target="_blank" rel="noopener"><?= e($p['path']) ?></a></td><td class="num"><?= fr_number($p['visitors']) ?></td><td class="num"><?= fr_number($p['views']) ?></td><td class="num"><?= fr_number($p['tel']) ?></td><td class="num"><?= fr_number($p['form']) ?></td><td class="num"><?= $p['visitors'] ? fr_number(100 * ($p['tel'] + $p['form']) / $p['visitors'], 1) . ' %' : '—' ?></td></tr>

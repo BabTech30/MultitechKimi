@@ -14,6 +14,7 @@ $guides = content('guides');
         <a class="btn btn--call btn--lg" href="<?= e(tel_href()) ?>"><?= icon('phone') ?> <?= e(cfg('phone_display')) ?></a>
         <a class="btn btn--light btn--lg" href="#demande">Demander une intervention</a>
       </p>
+      <?php if (wa_enabled()): ?><p class="wa-line"><a href="<?= e(wa_href()) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Envoyez une photo de la panne par WhatsApp</a> — nous vous répondons avec un premier avis.</p><?php endif; ?>
       <ul class="chips">
         <li><?= icon('check', 'ico ico--sm') ?> Forfait dépannage <?= (int) cfg('prices.depannage.price') ?> € TTC, déplacement inclus</li>
         <li><?= icon('check', 'ico ico--sm') ?> RGE QualiPAC</li>
@@ -120,6 +121,9 @@ $guides = content('guides');
     </div>
   </div>
 </section>
+
+<?= view('partials/reviews') ?>
+<?= view('partials/cases', ['limit' => 3]) ?>
 
 <section class="section section--alt" aria-labelledby="zones-title">
   <div class="container">

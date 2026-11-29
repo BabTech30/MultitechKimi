@@ -92,7 +92,7 @@ function track_pageview(array $in): void
         return;
     }
     $path = clean_path((string) ($in['p'] ?? '/'));
-    if (str_starts_with($path, '/admin') || str_starts_with($path, '/api')) {
+    if (str_starts_with($path, '/admin') || str_starts_with($path, '/api') || $path === '/merci') {
         return;
     }
     $visitor = visitor_hash();
@@ -123,7 +123,7 @@ function track_pageview(array $in): void
 /** Enregistre une action : clic sur le téléphone, sur l'e-mail, envoi de formulaire. */
 function track_event(string $type, string $path): void
 {
-    if (!in_array($type, ['tel', 'email', 'form'], true) || is_bot((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
+    if (!in_array($type, ['tel', 'whatsapp', 'email', 'form'], true) || is_bot((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
         return;
     }
     db()->prepare('INSERT INTO events (ts, day, type, path, visitor) VALUES (?,?,?,?,?)')

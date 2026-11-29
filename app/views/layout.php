@@ -115,6 +115,7 @@ $a = cfg('address');
         <?= e($a['street']) ?><br><?= e($a['postcode'] . ' ' . $a['city']) ?><br>
         <a href="<?= e(tel_href()) ?>"><?= e(cfg('phone_display')) ?></a><br>
         <a href="mailto:<?= e(cfg('email')) ?>"><?= e(cfg('email')) ?></a>
+        <?php if (wa_enabled()): ?><br><a href="<?= e(wa_href()) ?>" target="_blank" rel="noopener">WhatsApp : envoyez une photo de la panne</a><?php endif; ?>
       </address>
     </div>
     <div>
@@ -136,6 +137,7 @@ $a = cfg('address');
       <ul>
         <li><a href="/tarifs">Tarifs</a></li>
         <li><a href="/guides">Guides pratiques</a></li>
+        <?php if (content('cases')): ?><li><a href="/realisations">Réalisations</a></li><?php endif; ?>
         <li><a href="/a-propos">À propos</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
@@ -158,7 +160,8 @@ $a = cfg('address');
 
 <div class="mobile-bar">
   <a class="btn btn--call" href="<?= e(tel_href()) ?>"><?= icon('phone') ?> Appeler</a>
-  <a class="btn btn--primary" href="/contact"><?= icon('file') ?> Demande / devis</a>
+  <?php if (wa_enabled()): ?><a class="btn btn--wa" href="<?= e(wa_href()) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> WhatsApp</a><?php endif; ?>
+  <a class="btn btn--primary" href="/contact"><?= icon('file') ?> Devis</a>
 </div>
 
 <script src="<?= asset('js/site.js') ?>" defer></script>
