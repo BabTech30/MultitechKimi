@@ -8,9 +8,10 @@
  */
 return [
     'lattes' => [
+        'zone' => 1,
         'name'  => 'Lattes',
         'cp'    => '34970',
-        'delay' => '30 min',
+        'delay' => null,
         'title' => "Dépannage plomberie, chauffage, clim à Lattes | Multitech34",
         'description' => "Dépannage 24h/24 à Lattes (34970) : plomberie, fuite, chauffage, climatisation, électricité. Entreprise lattoise pour syndics, bailleurs et particuliers.",
         'h1'    => "Dépannage multitechnique à Lattes (34970)",
@@ -19,7 +20,7 @@ return [
         'sections' => [
             [
                 'h2'   => "Une entreprise de Lattes, à quelques minutes de chez vous",
-                'html' => "<p>Notre siège se trouve à Lattes. Pour une fuite, une panne d'eau chaude ou un disjoncteur qui saute, nous partons de la commune elle-même : le délai indicatif d'arrivée est de <strong>30 minutes</strong>, à Lattes-Centre comme à Boirargues, Maurin ou Port Ariane. Le <a href='/tarifs'>forfait dépannage est à 89 € TTC</a>, déplacement inclus.</p>",
+                'html' => "<p>Notre siège se trouve à Lattes. Pour une fuite, une panne d'eau chaude ou un disjoncteur qui saute, nous partons de la commune elle-même : pour une urgence, nous intervenons en règle générale dans les <strong>{{delai}}</strong>, à Lattes-Centre comme à Boirargues, Maurin ou Port Ariane. Le <a href='/tarifs'>forfait dépannage est à {{prix:depannage}}</a>, déplacement et diagnostic inclus.</p>",
             ],
             [
                 'h2'   => "Résidences récentes et eau très calcaire : les pannes que nous traitons à Lattes",
@@ -29,7 +30,7 @@ return [
         'faq' => [
             [
                 'q' => "En combien de temps intervenez-vous à Lattes ?",
-                'a' => "Nous sommes basés à Lattes : le délai indicatif est de 30 minutes pour une urgence, 24h/24 et 7j/7, selon la circulation et les interventions en cours.",
+                'a' => "Nous sommes basés à Lattes : pour une urgence, nous intervenons en règle générale dans les {{delai}}, 24h/24 et 7j/7, selon les interventions en cours.",
             ],
             [
                 'q' => "Intervenez-vous aussi à Maurin et à Boirargues ?",
@@ -43,6 +44,7 @@ return [
     ],
 
     'perols' => [
+        'zone' => 1,
         'name'  => 'Pérols',
         'cp'    => '34470',
         'delay' => null,
@@ -72,12 +74,13 @@ return [
             ],
             [
                 'q' => "Quel est le prix d'un dépannage à Pérols ?",
-                'a' => "Le forfait dépannage et recherche de panne est à 89 € TTC, déplacement inclus. Tout remplacement de matériel fait l'objet d'un devis gratuit avant travaux.",
+                'a' => "Le forfait dépannage et recherche de panne est à {{prix:depannage}}, déplacement et diagnostic inclus. Tout remplacement de matériel fait l'objet d'un devis gratuit avant travaux.",
             ],
         ],
     ],
 
     'palavas-les-flots' => [
+        'zone' => 1,
         'name'  => 'Palavas-les-Flots',
         'cp'    => '34250',
         'delay' => null,
@@ -93,7 +96,7 @@ return [
             ],
             [
                 'h2'   => "Avant la saison : remise en service des logements",
-                'html' => "<p>Un appartement fermé tout l'hiver réserve des surprises : chauffe-eau entartré, joints secs qui fuient à la remise en eau, climatisation encrassée. L'air salin du bord de mer accélère aussi la corrosion des unités extérieures et de la robinetterie. Nous proposons une visite de remise en service avant l'arrivée des premiers occupants : remise en eau contrôlée, essai du chauffe-eau, entretien de la climatisation dès 119 € TTC.</p>",
+                'html' => "<p>Un appartement fermé tout l'hiver réserve des surprises : chauffe-eau entartré, joints secs qui fuient à la remise en eau, climatisation encrassée. L'air salin du bord de mer accélère aussi la corrosion des unités extérieures et de la robinetterie. Nous proposons une visite de remise en service avant l'arrivée des premiers occupants : remise en eau contrôlée, essai du chauffe-eau, entretien de la climatisation à {{prix:entretien_clim}}.</p>",
             ],
         ],
         'faq' => [
@@ -113,6 +116,7 @@ return [
     ],
 
     'la-grande-motte' => [
+        'zone' => 3,
         'name'  => 'La Grande-Motte',
         'cp'    => '34280',
         'delay' => null,
@@ -124,7 +128,7 @@ return [
         'sections' => [
             [
                 'h2'   => "Fuites en immeuble : trouver l'origine sans casser",
-                'html' => "<p>Dans les immeubles de La Grande-Motte, une trace d'humidité au plafond peut venir de l'appartement du dessus, d'une colonne commune ou d'une terrasse. Avant tout travaux, il faut savoir d'où vient l'eau et qui est responsable. Notre <a href='/recherche-de-fuite-montpellier'>recherche de fuite non destructive</a> (caméra thermique, écoute acoustique) localise l'origine et donne lieu à un rapport utilisable par le syndic et les assureurs. Tarif : 149 € TTC.</p><p>Les canalisations d'origine des immeubles vieillissent : nous intervenons sur les colonnes, les nourrices et les évacuations, puis nous assurons si besoin la <a href='/travaux-apres-degat-des-eaux-montpellier'>remise en état après dégât des eaux</a>.</p>",
+                'html' => "<p>Dans les immeubles de La Grande-Motte, une trace d'humidité au plafond peut venir de l'appartement du dessus, d'une colonne commune ou d'une terrasse. Avant tout travaux, il faut savoir d'où vient l'eau et qui est responsable. Notre <a href='/recherche-de-fuite-montpellier'>recherche de fuite non destructive</a> (caméra thermique, écoute acoustique) localise l'origine et donne lieu à un rapport utilisable par le syndic et les assureurs. Tarif : {{prix:fuite}}, rapport compris.</p><p>Les canalisations d'origine des immeubles vieillissent : nous intervenons sur les colonnes, les nourrices et les évacuations, puis nous assurons si besoin la <a href='/travaux-apres-degat-des-eaux-montpellier'>remise en état après dégât des eaux</a>.</p>",
             ],
             [
                 'h2'   => "Air marin et logements saisonniers",
@@ -142,24 +146,25 @@ return [
             ],
             [
                 'q' => "Entretenez-vous les climatisations exposées aux embruns ?",
-                'a' => "Oui. L'entretien de climatisation démarre à 119 € TTC et comprend le nettoyage des unités, particulièrement utile en bord de mer où le sel encrasse et corrode les échangeurs.",
+                'a' => "Oui. L'entretien de climatisation est à {{prix:entretien_clim}} pour une unité et comprend le nettoyage des unités, particulièrement utile en bord de mer où le sel encrasse et corrode les échangeurs.",
             ],
         ],
     ],
 
     'castelnau-le-lez' => [
+        'zone' => 2,
         'name'  => 'Castelnau-le-Lez',
         'cp'    => '34170',
-        'delay' => '45 min',
+        'delay' => null,
         'title' => "Dépannage plomberie, clim à Castelnau-le-Lez | Multitech34",
         'description' => "Dépannage à Castelnau-le-Lez (34170), 24h/24 : plomberie, chauffage, pompe à chaleur, climatisation, électricité. Syndics, bailleurs et particuliers.",
         'h1'    => "Dépannage multitechnique à Castelnau-le-Lez (34170)",
-        'lead'  => "À Castelnau-le-Lez, nous dépannons aussi bien les maisons du centre ancien que les résidences récentes proches du tramway. Délai indicatif pour une urgence : 45 minutes, 24h/24 et 7j/7.",
+        'lead'  => "À Castelnau-le-Lez, nous dépannons aussi bien les maisons du centre ancien que les résidences récentes proches du tramway. Pour une urgence, nous intervenons en règle générale dans les {{delai}}, 24h/24 et 7j/7.",
         'quartiers' => ['Centre ancien', 'Aube Rouge', 'Le Devois', 'Caylus', 'Mas de Rochet', 'Sablassou', 'Eurêka'],
         'sections' => [
             [
                 'h2'   => "Résidences récentes : chauffage, eau chaude et pompes à chaleur",
-                'html' => "<p>Les programmes neufs se sont multipliés à Castelnau-le-Lez, notamment le long de la ligne de tramway. Ces logements sont équipés de pompes à chaleur, de chaudières à condensation ou de chauffe-eau thermodynamiques, des appareils performants qui demandent un entretien suivi. Qualifiés <strong>RGE QualiPAC</strong>, nous assurons le <a href='/depannage-chauffage-montpellier'>dépannage du chauffage et de l'eau chaude</a> ainsi que l'entretien annuel, dès 119 € TTC.</p>",
+                'html' => "<p>Les programmes neufs se sont multipliés à Castelnau-le-Lez, notamment le long de la ligne de tramway. Ces logements sont équipés de pompes à chaleur, de chaudières à condensation ou de chauffe-eau thermodynamiques, des appareils performants qui demandent un entretien suivi. Qualifiés <strong>RGE QualiPAC</strong>, nous assurons le <a href='/depannage-chauffage-montpellier'>dépannage du chauffage et de l'eau chaude</a> ainsi que l'entretien annuel : {{prix:entretien_chaudiere}} pour une chaudière gaz, {{prix:entretien_pac}} pour une pompe à chaleur.</p>",
             ],
             [
                 'h2'   => "Maisons et immeubles anciens : réseaux à surveiller",
@@ -169,7 +174,7 @@ return [
         'faq' => [
             [
                 'q' => "Quel est votre délai d'intervention à Castelnau-le-Lez ?",
-                'a' => "Le délai indicatif est de 45 minutes pour une urgence, selon la circulation et les interventions en cours. Nous sommes joignables 24h/24 et 7j/7.",
+                'a' => "Pour une urgence, nous intervenons en règle générale dans les {{delai}}, selon les interventions en cours. Nous sommes joignables 24h/24 et 7j/7.",
             ],
             [
                 'q' => "Dépannez-vous les pompes à chaleur des résidences neuves ?",
@@ -183,6 +188,7 @@ return [
     ],
 
     'mauguio' => [
+        'zone' => 2,
         'name'  => 'Mauguio-Carnon',
         'cp'    => '34130',
         'delay' => null,
@@ -194,7 +200,7 @@ return [
         'sections' => [
             [
                 'h2'   => "À Mauguio : maisons de village et locaux d'activité",
-                'html' => "<p>Dans le centre de Mauguio, les maisons de village ont souvent des réseaux anciens, modifiés au fil des travaux : fuites encastrées, évacuations sous-dimensionnées, installations électriques à reprendre. Nous commençons par un diagnostic précis, au <a href='/tarifs'>forfait de 89 € TTC</a> déplacement inclus, avant de proposer une réparation ou un devis.</p><p>Du côté de Fréjorgues et de Vauguières, nous dépannons les locaux professionnels : sanitaires, climatisation de bureaux, alimentation électrique.</p>",
+                'html' => "<p>Dans le centre de Mauguio, les maisons de village ont souvent des réseaux anciens, modifiés au fil des travaux : fuites encastrées, évacuations sous-dimensionnées, installations électriques à reprendre. Nous commençons par un diagnostic précis, au <a href='/tarifs'>forfait de {{prix:depannage_z2}}</a>, déplacement à Mauguio et Carnon inclus, avant de proposer une réparation ou un devis.</p><p>Du côté de Fréjorgues et de Vauguières, nous dépannons les locaux professionnels : sanitaires, climatisation de bureaux, alimentation électrique.</p>",
             ],
             [
                 'h2'   => "À Carnon : copropriétés de bord de mer",
@@ -218,6 +224,7 @@ return [
     ],
 
     'saint-jean-de-vedas' => [
+        'zone' => 1,
         'name'  => 'Saint-Jean-de-Védas',
         'cp'    => '34430',
         'delay' => null,
@@ -243,7 +250,7 @@ return [
             ],
             [
                 'q' => "Assurez-vous l'entretien des pompes à chaleur à Roque-Fraïsse ?",
-                'a' => "Oui. Nous sommes qualifiés RGE QualiPAC ; l'entretien d'une pompe à chaleur ou d'une climatisation démarre à 119 € TTC, avec attestation remise.",
+                'a' => "Oui. Nous sommes qualifiés RGE QualiPAC ; l'entretien d'une climatisation est à {{prix:entretien_clim}}, celui d'une pompe à chaleur air-eau à {{prix:entretien_pac}}, avec attestation remise.",
             ],
             [
                 'q' => "Intervenez-vous le dimanche à Saint-Jean-de-Védas ?",
@@ -253,6 +260,7 @@ return [
     ],
 
     'le-grau-du-roi' => [
+        'zone' => 3,
         'name'  => 'Le Grau-du-Roi',
         'cp'    => '30240',
         'delay' => null,

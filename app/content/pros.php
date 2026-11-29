@@ -98,7 +98,7 @@ HTML,
             [
                 'h2' => "Entretien obligatoire : chaudières, pompes à chaleur, climatisations",
                 'html' => <<<'HTML'
-<p>L'entretien annuel des chaudières et l'entretien biennal des pompes à chaleur et climatisations de 4 à 70 kW sont des obligations réglementaires. Nous réalisons les visites, à partir de <strong>119 € TTC</strong>, et nous remettons l'attestation correspondante. Pour un parc, nous regroupons les visites par résidence afin de limiter les déplacements. Notre guide <a href="/guides/entretien-chaudiere-climatisation-obligations">obligations d'entretien : qui fait quoi, qui paie ?</a> résume la répartition entre bailleur et locataire.</p>
+<p>L'entretien annuel des chaudières et l'entretien biennal des pompes à chaleur et climatisations de 4 à 70 kW sont des obligations réglementaires. Nous réalisons les visites — <strong>109 € HT par appareil</strong> à partir de cinq logements groupés — et nous remettons l'attestation correspondante. Pour un parc, nous regroupons les visites par résidence afin de limiter les déplacements. Notre guide <a href="/guides/entretien-chaudiere-climatisation-obligations">obligations d'entretien : qui fait quoi, qui paie ?</a> résume la répartition entre bailleur et locataire.</p>
 HTML,
             ],
             [
@@ -111,7 +111,7 @@ HTML,
         'faq' => [
             ['q' => "Pouvez-vous facturer directement le locataire quand la réparation lui incombe ?", 'a' => "Oui. Sur votre instruction, la facture est établie au nom du locataire, du propriétaire ou du gestionnaire. Le compte rendu d'intervention justifie l'imputation."],
             ['q' => "Comment gérez-vous un locataire absent ou injoignable ?", 'a' => "Nous faisons plusieurs tentatives de contact à des horaires différents, puis nous vous prévenons. Nous pouvons récupérer des clés auprès de vous ou d'un gardien si vous l'autorisez."],
-            ['q' => "Proposez-vous des tarifs pour un parc de logements ?", 'a' => "Oui. À partir de plusieurs logements, nous établissons une grille tarifaire dédiée et nous regroupons les entretiens par résidence. Demandez une proposition via le formulaire."],
+            ['q' => "Proposez-vous des tarifs pour un parc de logements ?", 'a' => "Oui : taux horaire réduit dès l'ouverture d'un compte, et entretiens à 109 € HT par appareil à partir de cinq logements groupés. Voir les <a href=\"/professionnels/tarifs-professionnels\">tarifs professionnels</a>."],
             ['q' => "Intervenez-vous pour les bailleurs particuliers ?", 'a' => "Bien sûr. Un propriétaire qui loue un seul appartement bénéficie du même sérieux : rendez-vous avec le locataire, compte rendu photo et facture claire."],
         ],
     ],
@@ -178,10 +178,10 @@ HTML,
         'audience' => 'Syndics, bailleurs et gestionnaires immobiliers',
         'pains' => [],
         'offers' => [
-            ['icon' => 'clock',    't' => "Astreinte 24h/24 et 7j/7", 'd' => "Un numéro prioritaire, des niveaux d'urgence et des délais d'intervention définis ensemble et inscrits au contrat."],
+            ['icon' => 'clock',    't' => "Astreinte 24h/24 et 7j/7", 'd' => "Un numéro prioritaire et la priorité sur toute autre demande. Pour une urgence, nous intervenons en règle générale dans les {{delai}}."],
             ['icon' => 'calendar', 't' => "Maintenance préventive", 'd' => "Visites programmées : entretien des chaudières et climatisations, curage des colonnes, contrôle des équipements communs."],
             ['icon' => 'camera',   't' => "Compte rendu photo", 'd' => "Un rapport après chaque intervention et une synthèse périodique de l'activité sur votre patrimoine."],
-            ['icon' => 'euro',     't' => "Tarifs et facturation convenus", 'd' => "Grille de prix fixée pour la durée du contrat, facturation mensuelle regroupée par immeuble ou par lot."],
+            ['icon' => 'euro',     't' => "Tarifs et facturation convenus", 'd' => "Taux horaires et majorations réduits, déplacement inclus en zone 1, facturation mensuelle regroupée par immeuble ou par lot."],
         ],
         'sections' => [
             [
@@ -215,9 +215,9 @@ HTML,
         ],
         'faq' => [
             ['q' => "Quelle est la durée d'engagement ?", 'a' => "Elle est fixée avec vous. Nous proposons en général un contrat annuel renouvelable, après une période d'essai sur des interventions ponctuelles."],
-            ['q' => "Comment le prix est-il établi ?", 'a' => "Sur la base de votre patrimoine (nombre d'immeubles, de lots, d'équipements) et du niveau de service choisi. La proposition chiffrée est gratuite."],
+            ['q' => "Comment le prix est-il établi ?", 'a' => "L'abonnement dépend du nombre de lots ou de logements ; les interventions sont facturées au temps passé, à un taux horaire réduit. Tout est détaillé sur la page <a href=\"/professionnels/tarifs-professionnels\">tarifs professionnels</a>."],
             ['q' => "Le contrat remplace-t-il les contrats d'entretien des équipements collectifs ?", 'a' => "Il peut les intégrer ou les compléter. Nous faisons le point sur vos contrats existants pour éviter les doublons et les angles morts."],
-            ['q' => "Quels délais d'intervention garantissez-vous ?", 'a' => "Les délais sont définis par niveau d'urgence (fuite active, panne de chauffage en hiver, demande courante) et inscrits au contrat, en fonction de la localisation de vos immeubles. Dans tous les cas, les urgences de nos clients sous contrat passent avant toute autre demande."],
+            ['q' => "Quels délais d'intervention garantissez-vous ?", 'a' => "Pour une urgence (fuite active, engorgement, panne de chauffage en hiver), nous intervenons en règle générale dans les {{delai}} suivant votre appel, et les clients sous contrat passent avant toute autre demande. Les demandes courantes sont planifiées avec vous. Ces engagements sont écrits au contrat."],
         ],
     ],
 

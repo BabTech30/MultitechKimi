@@ -12,8 +12,8 @@ $guides = content('guides');
 
 $homeFaq = [
     ['q' => "Qu'est-ce qu'une entreprise multitechnique ?", 'a' => "C'est une entreprise qui réunit plusieurs métiers du bâtiment sous une seule responsabilité. Chez Multitech34 : plomberie, chauffage, climatisation, électricité, débouchage, recherche de fuite et travaux de remise en état. Vous n'avez qu'un seul appel à passer, quelle que soit la panne."],
-    ['q' => "Intervenez-vous vraiment 24h/24 et 7j/7 ?", 'a' => "Oui, pour les urgences : fuite active, panne de chauffage ou d'eau chaude, engorgement, panne électrique. Les travaux programmés sont réalisés en journée, sur rendez-vous."],
-    ['q' => "Combien coûte un dépannage ?", 'a' => "Le forfait dépannage et recherche de panne est de 89 € TTC, déplacement inclus sur notre zone d'intervention. La réparation est chiffrée sur place avant d'être réalisée. Les devis de travaux sont gratuits."],
+    ['q' => "Intervenez-vous vraiment 24h/24 et 7j/7 ?", 'a' => "Oui, pour les urgences : fuite active, panne de chauffage ou d'eau chaude, engorgement, panne électrique. Nous intervenons en règle générale dans les " . cfg('urgent_delay') . " qui suivent l'appel, en priorité pour nos clients professionnels en compte. Les travaux programmés sont réalisés en journée, sur rendez-vous."],
+    ['q' => "Combien coûte un dépannage ?", 'a' => "Le forfait dépannage est de " . (int) cfg('prices.depannage.price') . " € TTC : déplacement en zone 1 et diagnostic inclus. La réparation est ensuite facturée " . (int) cfg('rates.quarter') . " € par quart d'heure, pièces en sus, et chiffrée avant d'être réalisée. Tous les prix sont sur la page <a href=\"/tarifs\">tarifs</a>."],
     ['q' => "Travaillez-vous avec les syndics et les agences immobilières ?", 'a' => "C'est notre priorité : astreinte 24h/24, compte rendu photo après chaque intervention, tarifs et facturation dédiés, entretien programmé. Consultez notre <a href=\"/professionnels\">espace professionnels</a>."],
     ['q' => "Dans quelles communes intervenez-vous ?", 'a' => "À Montpellier et dans les communes voisines : Lattes, Pérols, Castelnau-le-Lez, Mauguio-Carnon, Saint-Jean-de-Védas, Palavas-les-Flots, La Grande-Motte et Le Grau-du-Roi."],
 ];
@@ -69,6 +69,19 @@ switch ($type) {
         ]);
         break;
 
+    case 'protarifs':
+        render_page('pages/pro-tarifs', [
+            'meta' => [
+                'title' => "Tarifs professionnels : syndics, bailleurs, agences | $brand",
+                'description' => "Taux horaires HT, déplacement, majorations, abonnement d'astreinte et forfaits pour syndics, bailleurs et agences immobilières à Montpellier. Grille publique.",
+                'path' => $path,
+            ],
+            'crumbs' => ['Accueil' => '/', 'Professionnels' => '/professionnels', 'Tarifs professionnels' => $path],
+            'schema' => [schema_service("Dépannage et maintenance multitechnique : tarifs professionnels", "Grille tarifaire HT pour syndics de copropriété, bailleurs et agences immobilières.", $path, 'Syndics de copropriété, bailleurs, agences immobilières')],
+            'active' => 'pros',
+        ]);
+        break;
+
     case 'zones':
         render_page('pages/zones', [
             'meta' => [
@@ -96,14 +109,16 @@ switch ($type) {
 
     case 'tarifs':
         $faq = [
-            ['q' => "Le déplacement est-il compris dans le forfait dépannage ?", 'a' => "Oui, sur notre zone d'intervention : Montpellier, Lattes et les communes voisines listées sur la page zones d'intervention."],
-            ['q' => "Le prix est-il le même la nuit et le week-end ?", 'a' => "Le tarif applicable vous est annoncé au téléphone, avant tout déplacement, quels que soient le jour et l'heure. Vous décidez en connaissance de cause."],
-            ['q' => "Les professionnels ont-ils une grille tarifaire différente ?", 'a' => "Oui. Les syndics, bailleurs et agences bénéficient d'une grille convenue à l'avance et d'une facturation regroupée. Demandez une proposition depuis l'espace professionnels."],
+            ['q' => "Le déplacement est-il compris dans le forfait dépannage ?", 'a' => "Oui. Il est inclus en zone 1 (Montpellier, Lattes, Pérols, Palavas-les-Flots, Saint-Jean-de-Védas). Un supplément de 10 € s'applique en zone 2 et de 25 € en zone 3, parce que le trajet est plus long."],
+            ['q' => "Le prix est-il le même la nuit et le week-end ?", 'a' => "Non, et nous préférons l'afficher : +" . (int) cfg('rates.evening_pct') . " % le soir et le samedi, +" . (int) cfg('rates.night_pct') . " % la nuit, le dimanche et les jours fériés. Le tarif applicable vous est confirmé au téléphone avant tout déplacement."],
+            ['q' => "Y a-t-il un devis avant l'intervention ?", 'a' => "Oui, toujours. Après le diagnostic, vous recevez un devis écrit ; si vous ne donnez pas suite, vous ne réglez que le forfait dépannage."],
+            ['q' => "Pourquoi n'y a-t-il pas de TVA sur vos factures ?", 'a' => "Multitech34 relève de la franchise en base de TVA (article 293 B du Code général des impôts). Le prix affiché est le prix payé."],
+            ['q' => "Les professionnels ont-ils une grille tarifaire différente ?", 'a' => "Oui. Syndics, bailleurs et agences disposent de taux horaires dédiés et d'une facturation mensuelle regroupée : voir les <a href=\"/professionnels/tarifs-professionnels\">tarifs professionnels</a>."],
         ];
         render_page('pages/tarifs', [
             'meta' => [
                 'title' => "Tarifs dépannage plomberie, chauffage, clim à Montpellier",
-                'description' => "Tarifs affichés : forfait dépannage 89 € TTC déplacement inclus, recherche de fuite 149 € TTC, entretien chaudière ou clim dès 119 € TTC. Devis de travaux gratuit.",
+                'description' => "Tous nos prix affichés : forfait dépannage 89 € TTC, main-d'œuvre, majorations, zones de déplacement, recherche de fuite, débouchage, entretien. Devis gratuit.",
                 'path' => $path,
             ],
             'crumbs' => ['Accueil' => '/', 'Tarifs' => $path],

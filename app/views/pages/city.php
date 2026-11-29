@@ -13,9 +13,8 @@
     <aside class="panel">
       <h2>À <?= e($c['name']) ?></h2>
       <ul class="checklist">
-        <?php if (!empty($c['delay'])): ?><li><?= icon('clock', 'ico ico--sm') ?> Délai indicatif en urgence : <?= e($c['delay']) ?></li><?php endif; ?>
-        <li><?= icon('check', 'ico ico--sm') ?> Urgences <?= e(cfg('availability')) ?></li>
-        <li><?= icon('check', 'ico ico--sm') ?> Forfait dépannage <?= (int) cfg('prices.depannage.price') ?> € TTC, déplacement inclus</li>
+        <li><?= icon('clock', 'ico ico--sm') ?> Urgences <?= e(cfg('availability')) ?>, intervention sous <?= e(cfg('urgent_delay')) ?> en règle générale</li>
+        <li><?= icon('check', 'ico ico--sm') ?> Forfait dépannage <?= (int) cfg('prices.depannage.price') + (int) cfg('zones.' . ($c['zone'] ?? 1) . '.fee') ?> € TTC, déplacement à <?= e($c['name']) ?> inclus</li>
         <li><?= icon('check', 'ico ico--sm') ?> Syndics, bailleurs, agences et particuliers</li>
       </ul>
       <?php if (!empty($c['quartiers'])): ?>

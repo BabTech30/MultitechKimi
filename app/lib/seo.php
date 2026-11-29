@@ -10,13 +10,13 @@ function schema_business(): array
     }
     $offers = [];
     foreach (cfg('prices') as $p) {
-        if ((int) $p['price'] > 0) {
+        if ((int) $p['price'] > 0 && empty($p['plus'])) {
             $offers[] = [
                 '@type' => 'Offer',
                 'name' => $p['label'],
                 'price' => $p['price'],
                 'priceCurrency' => 'EUR',
-                'description' => ($p['from'] ? 'À partir de. ' : '') . $p['note'],
+                'description' => (!empty($p['from']) ? 'À partir de. ' : '') . $p['note'],
             ];
         }
     }

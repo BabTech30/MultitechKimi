@@ -94,20 +94,17 @@ Le site convainc ; il ne remplace pas la prise de contact.
 
 ## Décisions à prendre pour renforcer les pages professionnels
 
-Ces points n'ont pas été inventés ; ils attendent votre réponse :
+Réglé le 29 novembre 2026 : délai d'urgence (2 à 4 heures en règle générale, clients en compte
+d'abord), grille tarifaire particuliers et professionnels avec majorations (voir
+`PROPOSITION-TARIFS.md`), boutons WhatsApp.
 
-1. **Délais garantis.** Quels délais pouvez-vous vraiment tenir par niveau d'urgence
-   (fuite active, panne de chauffage, demande courante) ? Aucun concurrent n'en affiche de
-   cohérents : c'est un argument fort, à condition de les respecter.
-2. **Grille tarifaire professionnelle** en HT : taux horaire, déplacement, majorations
-   soir et week-end.
-3. **Majoration de nuit et de week-end pour les particuliers** : si elle existe, il faut
-   l'afficher sur la page tarifs.
-4. **WhatsApp** : souhaitez-vous recevoir des photos de panne sur ce numéro ? Plusieurs
-   concurrents le proposent.
-5. **Références** : des syndics ou agences clients acceptent-ils d'être cités ?
-6. **Ancienneté** : l'ancien site annonçait « 10+ années d'expérience ». Cette mention a été
+Restent ouverts :
+
+1. **Références** : des syndics ou agences clients acceptent-ils d'être cités ?
+2. **Ancienneté** : l'ancien site annonçait « 10+ années d'expérience ». Cette mention a été
    retirée faute de confirmation ; donnez l'année de création pour la réintégrer.
+3. **Photos et avis** : les emplacements sont prêts (`app/content/cases.php`,
+   `assets/img/chantiers/`, rubrique `reviews` de `app/config.php`).
 
 ## Contenus à ajouter ensuite
 
@@ -136,8 +133,7 @@ Un guide ou une étude de cas par mois est un bon rythme.
   `app/content/cities.php` si vous n'y intervenez pas.
 - **Engagements écrits pour vous** à confirmer : récupération de clés auprès d'une agence ou
   d'un gardien, remise en service avant saison sur le littoral, présence possible lors du
-  passage de l'expert d'assurance, pose d'adoucisseurs, nettoyage haute pression des
-  canalisations, inspection par caméra.
+  passage de l'expert d'assurance, pose d'adoucisseurs.
 - **Guides juridiques** (dégât des eaux, obligations d'entretien) : rédigés avec prudence et
   renvoyant aux textes, mais à faire relire par votre assureur ou un juriste avant de vous en
   prévaloir auprès de clients.

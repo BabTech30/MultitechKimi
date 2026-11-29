@@ -12,9 +12,9 @@ return [
         'icon'  => 'drop',
         'card'  => "Fuite, chauffe-eau en panne, WC ou robinetterie : réparation immédiate, forfait dépannage affiché.",
         'title' => "Dépannage plomberie Montpellier 24h/24 | Multitech34",
-        'description' => "Dépannage plomberie à Montpellier 24h/24 : fuite, chauffe-eau, WC, robinetterie. Forfait 89 € TTC déplacement inclus. Syndics, bailleurs, particuliers.",
+        'description' => "Dépannage plomberie à Montpellier 24h/24 : fuite, chauffe-eau, WC, robinetterie. Forfait {{prix:depannage}} déplacement inclus. Syndics, bailleurs, particuliers.",
         'h1'    => "Dépannage plomberie à Montpellier, 24h/24 et 7j/7",
-        'lead'  => "Une fuite, un chauffe-eau qui lâche, un WC qui déborde : nous intervenons à Montpellier, Lattes et dans les communes voisines, de jour comme de nuit. Vous connaissez le prix du déplacement et du diagnostic avant notre arrivée : 89 € TTC.",
+        'lead'  => "Une fuite, un chauffe-eau qui lâche, un WC qui déborde : nous intervenons à Montpellier, Lattes et dans les communes voisines, de jour comme de nuit. Vous connaissez le prix du déplacement et du diagnostic avant notre arrivée : {{prix:depannage}}.",
         'urgent' => [
             "Fuite sur canalisation, raccord ou flexible",
             "Chauffe-eau qui fuit ou ne chauffe plus",
@@ -47,7 +47,7 @@ HTML,
             [
                 'h2' => "Combien coûte un dépannage plomberie à Montpellier ?",
                 'html' => <<<'HTML'
-<p>Notre <strong>forfait dépannage est de 89 € TTC</strong>, déplacement et recherche de panne inclus sur notre zone d'intervention. Les pièces et la main-d'œuvre de réparation au-delà du diagnostic sont annoncées avant d'être réalisées. Le remplacement d'un chauffe-eau est facturé 350 € TTC de main-d'œuvre (dépose de l'ancien, pose, raccordement, essais), hors appareil.</p>
+<p>Notre <strong>forfait dépannage est de {{prix:depannage}}</strong> : il comprend le déplacement en zone 1 (Montpellier, Lattes, Pérols, Palavas, Saint-Jean-de-Védas) et le diagnostic, jusqu'à trente minutes sur place. La réparation est ensuite facturée par quart d'heure, pièces en sus, et son montant vous est annoncé avant d'être engagé. Le remplacement d'un chauffe-eau jusqu'à 200 litres est facturé {{prix:chauffe_eau}} de main-d'œuvre (dépose de l'ancien, pose, raccordement, essais), hors appareil.</p>
 <p>Tous nos prix publics sont regroupés sur la page <a href="/tarifs">tarifs</a>.</p>
 HTML,
             ],
@@ -58,10 +58,10 @@ HTML,
 <p>Nous intervenons en parties communes comme en logement occupé. Nous prenons rendez-vous directement avec l'occupant, et vous recevez après l'intervention un <strong>compte rendu avec photos</strong> : cause, réparation réalisée, suites à prévoir. De quoi alimenter le dossier d'assurance sans relancer personne. Voir notre <a href="/professionnels/syndic-copropriete">offre pour les syndics</a> et pour la <a href="/professionnels/bailleurs-gestion-locative">gestion locative</a>.</p>
 HTML,
         ],
-        'prices' => ['depannage', 'chauffe_eau', 'fuite'],
+        'prices' => ['depannage', 'chauffe_eau', 'groupe_securite'],
         'faq' => [
             ['q' => "Intervenez-vous la nuit, le dimanche et les jours fériés ?", 'a' => "Oui. Nous assurons les urgences de plomberie 24h/24 et 7j/7 à Montpellier, Lattes et dans les communes voisines. Le plus rapide est de nous appeler directement."],
-            ['q' => "En combien de temps pouvez-vous arriver ?", 'a' => "Le délai dépend de votre adresse et des interventions en cours. À titre indicatif, comptez environ 30 minutes à Lattes et 45 minutes à Montpellier. Nous vous donnons une heure d'arrivée réaliste au téléphone."],
+            ['q' => "En combien de temps pouvez-vous arriver ?", 'a' => "Pour une urgence, nous intervenons en règle générale dans les {{delai}} qui suivent votre appel, selon votre adresse et les interventions en cours. Nos clients professionnels en compte passent en priorité. Nous vous donnons une heure d'arrivée réaliste au téléphone."],
             ['q' => "Que faire en attendant le plombier ?", 'a' => "Coupez l'eau au robinet d'arrêt du logement ou au compteur, coupez l'électricité si l'eau s'approche de prises ou d'appareils, épongez et prenez quelques photos pour l'assurance. Notre <a href=\"/guides/fuite-d-eau-que-faire-en-attendant-le-plombier\">guide des gestes d'urgence</a> détaille chaque étape."],
             ['q' => "Fournissez-vous une facture pour l'assurance ?", 'a' => "Oui. Chaque intervention donne lieu à une facture détaillée. Sur demande, nous y joignons un compte rendu avec photos précisant l'origine du sinistre."],
         ],
@@ -73,11 +73,11 @@ HTML,
         'slug'  => 'recherche-de-fuite-montpellier',
         'nav'   => 'Recherche de fuite',
         'icon'  => 'search',
-        'card'  => "Localisation sans casse par caméra thermique, écoute acoustique et gaz traceur. Rapport pour l'assurance.",
+        'card'  => "Localisation sans casse par caméra thermique, écoute acoustique et caméra d'inspection. Rapport pour l'assurance.",
         'title' => "Recherche de fuite Montpellier sans casse | Multitech34",
-        'description' => "Recherche de fuite non destructive à Montpellier : caméra thermique, acoustique, gaz traceur. 149 € TTC, rapport pour l'assurance inclus.",
+        'description' => "Recherche de fuite non destructive à Montpellier : caméra thermique, écoute acoustique, caméra d'inspection. Dès {{prix:fuite_simple}}, rapport pour l'assurance.",
         'h1'    => "Recherche de fuite non destructive à Montpellier",
-        'lead'  => "Une tache d'humidité au plafond, un compteur qui tourne, une facture d'eau qui double : nous localisons la fuite sans casser, puis nous vous remettons un rapport exploitable par votre assureur. Tarif : 149 € TTC.",
+        'lead'  => "Une tache d'humidité au plafond, un compteur qui tourne, une facture d'eau qui double : nous localisons la fuite sans casser, puis nous vous remettons un rapport exploitable par votre assureur. Recherche simple : {{prix:fuite_simple}} ; recherche instrumentée avec rapport : {{prix:fuite}}.",
         'urgent' => [
             "Tache ou auréole au plafond, mur humide",
             "Surconsommation d'eau inexpliquée",
@@ -94,7 +94,7 @@ HTML,
 <ul>
 <li><strong>Caméra thermique</strong> : elle fait apparaître les écarts de température laissés par l'eau dans une cloison, un plancher chauffant ou un réseau d'eau chaude.</li>
 <li><strong>Écoute acoustique</strong> : un micro amplifie le bruit de la fuite sur une canalisation sous pression, même encastrée.</li>
-<li><strong>Gaz traceur</strong> : un gaz inoffensif est injecté dans le réseau vidé ; il s'échappe à l'endroit de la fuite et un détecteur le repère en surface.</li>
+<li><strong>Caméra d'inspection</strong> : introduite dans une évacuation ou une gaine, elle montre l'intérieur de la canalisation et l'endroit exact du défaut.</li>
 <li><strong>Contrôles complémentaires</strong> : mise en pression, test au compteur, colorant sur les évacuations, mesure d'humidité.</li>
 </ul>
 <p>Objectif : n'ouvrir qu'à l'endroit exact de la fuite, et seulement pour réparer.</p>
@@ -120,10 +120,10 @@ HTML,
 <p>Fuite entre deux lots, infiltration en parking, colonne suspecte : nous coordonnons les accès avec les occupants, nous regroupons les rendez-vous d'un même immeuble et nous adressons le rapport au gestionnaire. Vous disposez d'un document daté et illustré pour l'assureur de l'immeuble et pour les copropriétaires concernés. Découvrez notre <a href="/professionnels/syndic-copropriete">accompagnement des syndics</a>.</p>
 HTML,
         ],
-        'prices' => ['fuite', 'depannage', 'devis'],
+        'prices' => ['fuite_simple', 'fuite', 'devis'],
         'faq' => [
-            ['q' => "Combien coûte une recherche de fuite à Montpellier ?", 'a' => "Notre recherche de fuite non destructive est facturée 149 € TTC, rapport pour l'assurance compris. Le devis de réparation qui suit est gratuit."],
-            ['q' => "Faut-il casser pour trouver la fuite ?", 'a' => "Dans la grande majorité des cas, non. La caméra thermique, l'écoute acoustique et le gaz traceur permettent de localiser la fuite depuis la surface. L'ouverture se limite ensuite à la zone à réparer."],
+            ['q' => "Combien coûte une recherche de fuite à Montpellier ?", 'a' => "La recherche simple (contrôle visuel, test au compteur, mise en pression) est à {{prix:fuite_simple}}. La recherche instrumentée, avec caméra thermique, écoute acoustique et rapport pour l'assurance, est à {{prix:fuite}}. Le devis de réparation qui suit est gratuit."],
+            ['q' => "Faut-il casser pour trouver la fuite ?", 'a' => "Dans la grande majorité des cas, non. La caméra thermique, l'écoute acoustique et la caméra d'inspection permettent de localiser la fuite sans démolir. L'ouverture se limite ensuite à la zone à réparer."],
             ['q' => "Comment savoir si j'ai une fuite invisible ?", 'a' => "Fermez tous les robinets et appareils, relevez le compteur d'eau, puis relevez-le à nouveau deux heures plus tard sans avoir utilisé d'eau. Si les chiffres ont bougé, il y a une fuite sur votre installation."],
             ['q' => "Le rapport est-il accepté par les assurances ?", 'a' => "Le rapport décrit les méthodes, localise la fuite, en précise l'origine et contient des photos : ce sont les éléments dont un assureur a besoin pour instruire le dossier. La décision de prise en charge appartient toujours à l'assureur."],
         ],
@@ -137,7 +137,7 @@ HTML,
         'icon'  => 'pipe',
         'card'  => "WC, évier, douche, colonne d'immeuble : débouchage et inspection par caméra pour traiter la cause.",
         'title' => "Débouchage canalisation Montpellier 24h/24 | Multitech34",
-        'description' => "Débouchage de canalisation à Montpellier et alentours : WC, évier, douche, colonnes d'immeuble. Inspection caméra, intervention 24h/24. Forfait dépannage 89 € TTC.",
+        'description' => "Débouchage de canalisation à Montpellier et alentours : WC, évier, douche, colonnes d'immeuble. Inspection caméra, intervention 24h/24. Débouchage dès {{prix:debouchage}}.",
         'h1'    => "Débouchage de canalisation à Montpellier",
         'lead'  => "WC qui déborde, évier qui ne s'écoule plus, refoulement dans une douche ou dans un hall d'immeuble : nous débouchons, puis nous vérifions pourquoi cela s'est bouché, pour que cela ne recommence pas dans un mois.",
         'urgent' => [
@@ -165,7 +165,7 @@ HTML,
             [
                 'h2' => "Quel est le prix d'un débouchage ?",
                 'html' => <<<'HTML'
-<p>Le déplacement et le diagnostic sont couverts par notre <strong>forfait dépannage à 89 € TTC</strong>. Le prix de l'intervention dépend ensuite de la méthode nécessaire et de la longueur à traiter : il vous est annoncé sur place, avant de commencer. Consultez nos <a href="/tarifs">tarifs</a> pour le détail.</p>
+<p>Le prix dépend de la méthode nécessaire, et il vous est annoncé avant de commencer : <strong>{{prix:debouchage}}</strong> pour un débouchage manuel, <strong>{{prix:furet}}</strong> au furet électrique, <strong>{{prix:haute_pression}}</strong> pour un nettoyage haute pression. L'inspection par caméra est à {{prix:camera}}, et offerte avec un nettoyage haute pression. Déplacement en zone 1 inclus ; voir nos <a href="/tarifs">tarifs</a> pour les autres communes.</p>
 HTML,
             ],
         ],
@@ -175,7 +175,7 @@ HTML,
 <p>Un engorgement en pied de colonne touche plusieurs logements à la fois et ne peut pas attendre. Nous intervenons en urgence sur les réseaux communs, puis nous proposons au syndic un <strong>curage préventif programmé</strong> des colonnes et collecteurs, avec compte rendu photo et vidéo. C'est l'un des volets de notre <a href="/professionnels/contrat-astreinte-multitechnique">contrat d'astreinte et de maintenance</a>.</p>
 HTML,
         ],
-        'prices' => ['depannage', 'devis'],
+        'prices' => ['debouchage', 'furet', 'haute_pression'],
         'faq' => [
             ['q' => "Intervenez-vous en urgence pour un WC bouché ?", 'a' => "Oui, 24h/24 et 7j/7. En attendant, n'actionnez plus la chasse d'eau et ne versez pas de déboucheur chimique."],
             ['q' => "Qui paie le débouchage en location ?", 'a' => "L'entretien courant des évacuations du logement relève en principe du locataire. Si l'engorgement vient d'un défaut de la canalisation ou d'une partie commune, il revient au propriétaire ou à la copropriété. L'inspection caméra permet de trancher."],
@@ -191,7 +191,7 @@ HTML,
         'icon'  => 'flame',
         'card'  => "Chaudière, pompe à chaleur, radiateurs, eau chaude : dépannage, entretien annuel et désembouage.",
         'title' => "Dépannage chauffage Montpellier – chaudière, PAC | Multitech34",
-        'description' => "Dépannage chauffage à Montpellier : chaudière gaz, pompe à chaleur, radiateurs, eau chaude. Entreprise RGE QualiPAC. Entretien dès 119 € TTC, attestation remise.",
+        'description' => "Dépannage chauffage à Montpellier : chaudière gaz, pompe à chaleur, radiateurs, eau chaude. RGE QualiPAC. Entretien chaudière {{prix:entretien_chaudiere}} avec attestation.",
         'h1'    => "Dépannage chauffage à Montpellier : chaudière, pompe à chaleur, eau chaude",
         'lead'  => "Plus de chauffage ni d'eau chaude ? Nous dépannons chaudières gaz, pompes à chaleur et réseaux de radiateurs à Montpellier et alentours, et nous en assurons l'entretien obligatoire. Entreprise qualifiée RGE QualiPAC.",
         'urgent' => [
@@ -213,7 +213,7 @@ HTML,
             [
                 'h2' => "Entretien annuel : obligatoire, et utile",
                 'html' => <<<'HTML'
-<p>L'entretien d'une chaudière est obligatoire chaque année ; celui d'une pompe à chaleur ou d'une climatisation de 4 à 70 kW, tous les deux ans. Nous réalisons la visite, les contrôles et le nettoyage, et nous remettons l'<strong>attestation d'entretien</strong> à conserver pour l'assurance et le bailleur. À partir de 119 € TTC.</p>
+<p>L'entretien d'une chaudière est obligatoire chaque année ; celui d'une pompe à chaleur ou d'une climatisation de 4 à 70 kW, tous les deux ans. Nous réalisons la visite, les contrôles et le nettoyage, et nous remettons l'<strong>attestation d'entretien</strong> à conserver pour l'assurance et le bailleur. Chaudière gaz : {{prix:entretien_chaudiere}} ; pompe à chaleur air-eau : {{prix:entretien_pac}}.</p>
 <p>Notre guide détaille <a href="/guides/entretien-chaudiere-climatisation-obligations">les obligations d'entretien du bailleur et du locataire</a>.</p>
 HTML,
             ],
@@ -230,7 +230,7 @@ HTML,
 <p>Nous planifions les entretiens annuels de vos logements, nous prenons les rendez-vous avec les locataires et nous vous transmettons les attestations, lot par lot. En cas de panne en cours d'année, vos locataires disposent d'un numéro direct. Voir notre offre <a href="/professionnels/bailleurs-gestion-locative">bailleurs et gestion locative</a>.</p>
 HTML,
         ],
-        'prices' => ['depannage', 'entretien', 'devis'],
+        'prices' => ['depannage', 'entretien_chaudiere', 'entretien_pac'],
         'faq' => [
             ['q' => "Dépannez-vous toutes les marques de chaudières ?", 'a' => "Nous intervenons sur les principales marques de chaudières gaz et de pompes à chaleur. Indiquez-nous la marque et le modèle au téléphone : nous vous dirons tout de suite si nous pouvons intervenir."],
             ['q' => "L'entretien de la chaudière est-il à la charge du locataire ?", 'a' => "Oui, sauf clause contraire du bail : l'entretien annuel fait partie des charges d'entretien courant du locataire. Le remplacement de l'appareil reste à la charge du propriétaire."],
@@ -247,7 +247,7 @@ HTML,
         'icon'  => 'snow',
         'card'  => "Clim qui ne refroidit plus, qui fuit ou qui sent mauvais : dépannage, entretien et désinfection.",
         'title' => "Dépannage climatisation Montpellier | Multitech34",
-        'description' => "Dépannage et entretien de climatisation à Montpellier et sur le littoral. Attestation de capacité fluides. Entretien dès 119 € TTC, désinfection Hygiène+ 139 € TTC.",
+        'description' => "Dépannage et entretien de climatisation à Montpellier et sur le littoral. Attestation de capacité fluides. Entretien {{prix:entretien_clim}}, avec désinfection {{prix:hygiene}}.",
         'h1'    => "Dépannage et entretien de climatisation à Montpellier",
         'lead'  => "Une climatisation qui ne refroidit plus en plein mois de juillet, qui goutte ou qui sent le renfermé : nous dépannons, entretenons et installons les climatisations réversibles à Montpellier et sur le littoral. Entreprise titulaire de l'attestation de capacité pour les fluides frigorigènes.",
         'urgent' => [
@@ -268,8 +268,8 @@ HTML,
             [
                 'h2' => "Entretien et désinfection",
                 'html' => <<<'HTML'
-<p>Un entretien régulier maintient les performances, limite la consommation et évite les pannes en pleine chaleur. Il est obligatoire tous les deux ans pour les appareils de 4 à 70 kW. Notre visite d'entretien démarre à <strong>119 € TTC</strong>.</p>
-<p>Le <strong>forfait Hygiène+ à 139 € TTC</strong> ajoute le nettoyage en profondeur et la désinfection des unités : filtres, batterie, bac à condensats. Recommandé en cas d'odeurs, d'allergies ou dans un logement remis en location.</p>
+<p>Un entretien régulier maintient les performances, limite la consommation et évite les pannes en pleine chaleur. Il est obligatoire tous les deux ans pour les appareils de 4 à 70 kW. Notre visite d'entretien est à <strong>{{prix:entretien_clim}}</strong> pour une unité intérieure, puis {{prix:clim_unite}} par unité supplémentaire.</p>
+<p>Le <strong>forfait Hygiène+ à {{prix:hygiene}}</strong> réunit l'entretien, le nettoyage en profondeur et la désinfection de l'unité : filtres, batterie, bac à condensats. Recommandé en cas d'odeurs, d'allergies ou dans un logement remis en location.</p>
 HTML,
             ],
             [
@@ -285,7 +285,7 @@ HTML,
 <p>Nous assurons l'entretien programmé des climatisations d'un parc de logements ou de locaux, avec attestation par appareil, et la remise en service avant la saison pour les locations de vacances. Les demandes d'intervention de vos occupants sont traitées en direct. Voir nos offres pour les <a href="/professionnels/agences-immobilieres">agences immobilières</a> et notre <a href="/professionnels/contrat-astreinte-multitechnique">contrat de maintenance</a>.</p>
 HTML,
         ],
-        'prices' => ['depannage', 'entretien', 'hygiene'],
+        'prices' => ['entretien_clim', 'clim_unite', 'hygiene'],
         'faq' => [
             ['q' => "Ma climatisation coule à l'intérieur, est-ce grave ?", 'a' => "C'est le plus souvent une évacuation des condensats bouchée ou un bac encrassé. Arrêtez l'appareil pour éviter un dégât des eaux et appelez-nous : la réparation est généralement rapide."],
             ['q' => "L'entretien d'une climatisation est-il obligatoire ?", 'a' => "Oui pour les systèmes thermodynamiques de 4 à 70 kW, pompes à chaleur et climatisations réversibles comprises : un entretien par un professionnel est requis tous les deux ans. Pour les appareils plus petits, il reste vivement recommandé."],
@@ -302,7 +302,7 @@ HTML,
         'icon'  => 'bolt',
         'card'  => "Panne de courant, disjoncteur qui saute, tableau ou prise défectueuse : recherche de panne et mise en sécurité.",
         'title' => "Dépannage électricité Montpellier 24h/24 | Multitech34",
-        'description' => "Dépannage électrique à Montpellier et alentours : panne de courant, disjoncteur qui saute, tableau, prises. 24h/24. Recherche de panne 89 € TTC.",
+        'description' => "Dépannage électrique à Montpellier et alentours : panne de courant, disjoncteur qui saute, tableau, prises. 24h/24. Recherche de panne {{prix:depannage}}.",
         'h1'    => "Dépannage électricité à Montpellier",
         'lead'  => "Plus de courant dans une partie du logement, un disjoncteur qui saute sans raison, une prise qui chauffe : nous recherchons la panne, nous mettons l'installation en sécurité et nous réparons. Y compris quand l'origine est un dégât des eaux.",
         'urgent' => [
@@ -330,7 +330,7 @@ HTML,
             [
                 'h2' => "Combien coûte un dépannage électrique ?",
                 'html' => <<<'HTML'
-<p>Le déplacement et la recherche de panne sont couverts par notre <strong>forfait à 89 € TTC</strong>. La réparation est chiffrée sur place avant d'être réalisée, et les travaux plus importants (remplacement de tableau, reprise de circuits) font l'objet d'un devis gratuit. Voir nos <a href="/tarifs">tarifs</a>.</p>
+<p>Le déplacement et la recherche de panne sont couverts par notre <strong>forfait à {{prix:depannage}}</strong>. La réparation est chiffrée sur place avant d'être réalisée : comptez à partir de {{prix:disjoncteur}} pour un disjoncteur remplacé, à partir de {{prix:differentiel}} pour un interrupteur différentiel, et les travaux plus importants (remplacement de tableau, reprise de circuits) font l'objet d'un devis gratuit. Voir nos <a href="/tarifs">tarifs</a>.</p>
 HTML,
         ],
         ],
@@ -340,7 +340,7 @@ HTML,
 <p>Éclairage de parties communes, minuterie, prise ou tableau défectueux signalés par un locataire, vérification avant une remise en location : nous intervenons sur demande ou dans le cadre d'un contrat, avec compte rendu photo à chaque passage. Voir notre offre <a href="/professionnels/agences-immobilieres">agences immobilières</a>.</p>
 HTML,
         ],
-        'prices' => ['depannage', 'devis'],
+        'prices' => ['depannage', 'disjoncteur', 'differentiel'],
         'faq' => [
             ['q' => "Mon disjoncteur saute sans arrêt, que faire ?", 'a' => "Débranchez tous les appareils, réenclenchez, puis rebranchez-les un par un pour repérer celui qui provoque la coupure. Si le disjoncteur saute encore à vide, le défaut vient de l'installation : n'insistez pas et faites intervenir un professionnel."],
             ['q' => "Intervenez-vous après un dégât des eaux ?", 'a' => "Oui. Nous vérifions les circuits touchés, nous isolons ceux qui présentent un défaut et nous remettons le reste sous tension en sécurité. Nous pouvons traiter la fuite dans la même intervention."],

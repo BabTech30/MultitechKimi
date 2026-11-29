@@ -16,7 +16,8 @@
         <li><?= icon('check', 'ico ico--sm') ?> Astreinte <?= e(cfg('availability')) ?></li>
         <li><?= icon('check', 'ico ico--sm') ?> Vos urgences traitées en priorité</li>
         <li><?= icon('check', 'ico ico--sm') ?> Compte rendu avec photos avant/après</li>
-        <li><?= icon('check', 'ico ico--sm') ?> Grille tarifaire convenue à l'avance</li>
+        <li><?= icon('check', 'ico ico--sm') ?> <a href="/professionnels/tarifs-professionnels">Grille tarifaire publique</a>, dès <?= (int) cfg('pro.tiers.contrat.hour') ?> € HT de l'heure</li>
+        <li><?= icon('check', 'ico ico--sm') ?> Urgences sous <?= e(cfg('urgent_delay')) ?> en règle générale</li>
         <li><?= icon('check', 'ico ico--sm') ?> Facturation regroupée par immeuble ou par lot</li>
         <li><?= icon('check', 'ico ico--sm') ?> Prise de rendez-vous directe avec l'occupant</li>
         <li><?= icon('check', 'ico ico--sm') ?> Entretiens obligatoires avec attestations</li>

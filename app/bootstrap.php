@@ -20,7 +20,36 @@ require __DIR__ . '/lib/seo.php';
 function content(string $name): array
 {
     static $cache = [];
-    return $cache[$name] ??= require ROOT . '/app/content/' . $name . '.php';
+    if (!isset($cache[$name])) {
+        $data = require ROOT . '/app/content/' . $name . '.php';
+        $tokens = price_tokens();
+        array_walk_recursive($data, static function (&$value) use ($tokens) {
+            if (is_string($value) && str_contains($value, '{{')) {
+                $value = strtr($value, $tokens);
+            }
+        });
+        $cache[$name] = $data;
+    }
+    return $cache[$name];
+}
+
+/**
+ * Jetons utilisables dans les textes : {{prix:depannage}} → « 89 € TTC », {{delai}} → « 2 à 4 heures ».
+ * Les prix ne s'écrivent donc qu'une fois, dans app/config.php.
+ */
+function price_tokens(): array
+{
+    static $tokens = null;
+    if ($tokens === null) {
+        $tokens = ['{{delai}}' => (string) cfg('urgent_delay')];
+        foreach (cfg('prices') as $key => $p) {
+            $tokens['{{prix:' . $key . '}}'] = (int) $p['price'] . ' € TTC';
+        }
+        foreach (cfg('zones') as $n => $zone) {
+            $tokens['{{prix:depannage_z' . $n . '}}'] = ((int) cfg('prices.depannage.price') + (int) $zone['fee']) . ' € TTC';
+        }
+    }
+    return $tokens;
 }
 
 function service_path(string $key): string
@@ -56,6 +85,7 @@ function page_registry(): array
     foreach (content('pros') as $key => $p) {
         $pages['/professionnels/' . $p['slug']] = ['pro', $key, 0.9];
     }
+    $pages['/professionnels/tarifs-professionnels'] = ['protarifs', null, 0.8];
     $pages['/zones-intervention'] = ['zones', null, 0.6];
     foreach (content('cities') as $slug => $c) {
         $pages[city_path($slug)] = ['city', $slug, 0.7];

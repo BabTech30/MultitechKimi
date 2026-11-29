@@ -81,6 +81,7 @@ $a = cfg('address');
           <?php foreach ($pros as $key => $p): ?>
           <a href="<?= e(pro_path($key)) ?>"><?= icon($p['icon'], 'ico ico--sm') ?> <?= e($p['nav']) ?></a>
           <?php endforeach; ?>
+          <a href="/professionnels/tarifs-professionnels"><?= icon('euro', 'ico ico--sm') ?> Tarifs professionnels</a>
         </div>
       </div>
       <a href="/tarifs" class="nav__link<?= $active === 'tarifs' ? ' is-active' : '' ?>">Tarifs</a>
@@ -132,6 +133,7 @@ $a = cfg('address');
         <?php foreach ($pros as $key => $p): ?>
         <li><a href="<?= e(pro_path($key)) ?>"><?= e($p['nav']) ?></a></li>
         <?php endforeach; ?>
+        <li><a href="/professionnels/tarifs-professionnels">Tarifs professionnels</a></li>
       </ul>
       <p class="site-footer__title">Informations</p>
       <ul>

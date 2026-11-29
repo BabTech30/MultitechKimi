@@ -17,8 +17,27 @@
 
 ## Tarifs publics (TTC, <?= cfg('prices_year') ?>)
 <?php foreach (cfg('prices') as $p): ?>
-- <?= $p['label'] ?> : <?= (int) $p['price'] === 0 ? 'gratuit' : ($p['from'] ? 'à partir de ' : '') . $p['price'] . ' €' ?> — <?= $p['note'] . "\n" ?>
+- <?= $p['label'] ?> : <?= (int) $p['price'] === 0 ? 'gratuit' : (!empty($p['from']) ? 'à partir de ' : '') . (!empty($p['plus']) ? '+ ' : '') . $p['price'] . ' €' ?> — <?= $p['note'] . "\n" ?>
 <?php endforeach; ?>
+
+- Main-d'œuvre : <?= (int) cfg('rates.quarter') ?> € TTC par quart d'heure (<?= 4 * (int) cfg('rates.quarter') ?> € l'heure), après le diagnostic.
+- Majorations : +<?= (int) cfg('rates.evening_pct') ?> % le soir (18 h – 22 h) et le samedi ; +<?= (int) cfg('rates.night_pct') ?> % la nuit, le dimanche et les jours fériés.
+<?php foreach (cfg('zones') as $zone): ?>
+- <?= $zone['label'] ?> (<?= $zone['cities'] ?>) : forfait dépannage <?= (int) cfg('prices.depannage.price') + (int) $zone['fee'] ?> € TTC.
+<?php endforeach; ?>
+- Délai habituel pour une urgence : <?= cfg('urgent_delay') ?>, en priorité pour les clients professionnels en compte.
+<?php if (cfg('vat_exempt')): ?>
+- <?= cfg('vat_mention') ?>.
+<?php endif; ?>
+
+## Tarifs professionnels (HT) — syndics, bailleurs, agences
+<?php foreach (cfg('pro.tiers') as $t): ?>
+- <?= $t['label'] ?> : <?= $t['hour'] ?> € HT l'heure (plomberie, électricité), <?= $t['hour_tech'] ?> € HT l'heure (recherche de fuite, chauffage, climatisation).
+<?php endforeach; ?>
+<?php foreach (cfg('pro.subscription') as $s): ?>
+- Abonnement d'astreinte, <?= mb_strtolower($s['label']) ?> : <?= $s['price'] ?> (<?= $s['note'] ?>).
+<?php endforeach; ?>
+- Détail : <?= url('/professionnels/tarifs-professionnels') . "\n" ?>
 
 ## Dépannage par métier
 <?php foreach (content('services') as $s): ?>

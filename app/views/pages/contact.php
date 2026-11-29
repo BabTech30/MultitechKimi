@@ -25,9 +25,10 @@ $isPro = ($_GET['profil'] ?? '') === 'pro';
           <li><?= icon('pin') ?><div><strong>Adresse</strong><span><?= e($a['street']) ?><br><?= e($a['postcode'] . ' ' . $a['city']) ?></span><small>Interventions sur site uniquement</small></div></li>
         </ul>
         <hr>
-        <p class="panel__title">Délais indicatifs en urgence</p>
+        <p class="panel__title">En cas d'urgence</p>
         <ul class="checklist checklist--muted">
-          <?php foreach (cfg('delays') as $city => $delay): ?><li><?= icon('clock', 'ico ico--sm') ?> <?= e($city) ?> : environ <?= e($delay) ?></li><?php endforeach; ?>
+          <li><?= icon('clock', 'ico ico--sm') ?> Intervention sous <?= e(cfg('urgent_delay')) ?> en règle générale</li>
+          <li><?= icon('check', 'ico ico--sm') ?> Priorité aux clients professionnels en compte</li>
         </ul>
       </div>
     </aside>

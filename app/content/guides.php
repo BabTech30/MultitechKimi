@@ -62,7 +62,7 @@ HTML,
 <li><strong>Origine inconnue</strong> : c'est le cas le plus fréquent. Il faut alors accéder à plusieurs lots, et la coordination du syndic fait gagner des jours.</li>
 </ul>
 <p>La convention IRSI encadre aussi la prise en charge des frais de recherche de fuite. Les modalités varient selon la personne qui commande la recherche et selon les garanties souscrites. Demandez l'accord de l'assureur concerné avant d'engager des frais importants, sauf urgence.</p>
-<p>Notre <a href="/recherche-de-fuite-montpellier">recherche de fuite non destructive</a> est facturée 149 € TTC, rapport pour l'assurance compris.</p>
+<p>Notre <a href="/recherche-de-fuite-montpellier">recherche de fuite non destructive</a> est facturée {{prix:fuite}} avec caméra thermique, écoute acoustique et rapport pour l'assurance ; une recherche simple est à {{prix:fuite_simple}}.</p>
 HTML,
             ],
             [
@@ -192,7 +192,7 @@ HTML,
                 'h2'   => 'Comment gérer l\'entretien d\'un parc de logements loués ?',
                 'html' => <<<'HTML'
 <p>Pour un bailleur ou une agence, la difficulté n'est pas technique. Elle est administrative : relancer les locataires, récupérer les attestations, suivre les dates.</p>
-<p>Un contrat d'entretien groupé règle ce point. Nous planifions les visites, prenons rendez-vous avec les occupants et transmettons les attestations au gestionnaire. L'entretien d'une chaudière gaz ou d'une climatisation démarre à 119 € TTC.</p>
+<p>Un contrat d'entretien groupé règle ce point. Nous planifions les visites, prenons rendez-vous avec les occupants et transmettons les attestations au gestionnaire. L'entretien d'une chaudière gaz est à {{prix:entretien_chaudiere}}, celui d'une climatisation à {{prix:entretien_clim}} pour une unité.</p>
 <p>Voyez notre offre pour les <a href="/professionnels/bailleurs-gestion-locative">bailleurs et la gestion locative</a>, ou <a href="/contact">demandez un devis</a> pour votre parc.</p>
 HTML,
             ],
@@ -212,7 +212,7 @@ HTML,
             ],
             [
                 'q' => 'Combien coûte l\'entretien d\'une chaudière ou d\'une climatisation ?',
-                'a' => 'Chez Multitech34, l\'entretien d\'une chaudière gaz ou d\'une climatisation démarre à 119 € TTC, attestation d\'entretien comprise. Le tarif exact dépend du type et du nombre d\'appareils.',
+                'a' => 'Chez Multitech34, l\'entretien d\'une chaudière gaz est à {{prix:entretien_chaudiere}} et celui d\'une climatisation à {{prix:entretien_clim}} pour une unité, attestation d\'entretien comprise. Le tarif exact dépend du type et du nombre d\'appareils.',
             ],
         ],
         'related'     => ['chauffage', 'climatisation', 'pro:bailleur'],
@@ -294,7 +294,7 @@ HTML,
 <li>N'utilisez pas d'eau pendant deux heures, ou toute une nuit.</li>
 <li>Relevez à nouveau. Si les chiffres ont bougé, il y a une fuite.</li>
 </ol>
-<p>Vérifiez d'abord la chasse d'eau et le groupe de sécurité du chauffe-eau, coupables fréquents. Si rien n'est visible, la fuite est encastrée ou enterrée. Notre <a href="/recherche-de-fuite-montpellier">recherche de fuite non destructive</a> la localise sans casser, pour 149 € TTC avec le rapport destiné à votre assurance.</p>
+<p>Vérifiez d'abord la chasse d'eau et le groupe de sécurité du chauffe-eau, coupables fréquents. Si rien n'est visible, la fuite est encastrée ou enterrée. Notre <a href="/recherche-de-fuite-montpellier">recherche de fuite non destructive</a> la localise sans casser : {{prix:fuite_simple}} pour une recherche simple, {{prix:fuite}} avec les instruments et le rapport destiné à votre assurance.</p>
 HTML,
             ],
             [
@@ -309,7 +309,7 @@ HTML,
 <li>le chauffe-eau ou la chaudière fuit.</li>
 </ul>
 <p>Si la fuite est stoppée et l'eau coupée sur un seul appareil, un rendez-vous en journée suffit.</p>
-<p>Notre <a href="/depannage-plomberie-montpellier">dépannage plomberie</a> intervient 24h/24 et 7j/7 à Montpellier, Lattes et alentours. Le forfait dépannage est à 89 € TTC, déplacement inclus. Au téléphone, indiquez l'adresse, l'étage, l'origine supposée de la fuite et si l'eau est coupée.</p>
+<p>Notre <a href="/depannage-plomberie-montpellier">dépannage plomberie</a> intervient 24h/24 et 7j/7 à Montpellier, Lattes et alentours. Le forfait dépannage est à {{prix:depannage}}, déplacement en zone 1 et diagnostic inclus. Au téléphone, indiquez l'adresse, l'étage, l'origine supposée de la fuite et si l'eau est coupée.</p>
 HTML,
             ],
         ],

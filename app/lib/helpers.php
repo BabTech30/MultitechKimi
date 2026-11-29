@@ -90,7 +90,7 @@ function price(string $key): string
     if ((int) $p['price'] === 0) {
         return 'Gratuit';
     }
-    return ($p['from'] ? 'dès ' : '') . $p['price'] . ' € TTC';
+    return (!empty($p['from']) ? 'dès ' : '') . (!empty($p['plus']) ? '+ ' : '') . $p['price'] . ' € TTC';
 }
 
 /** Rend une vue et renvoie le HTML produit. */

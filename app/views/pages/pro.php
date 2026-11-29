@@ -66,6 +66,7 @@ $formType = ['syndic' => 'syndic', 'bailleur' => 'bailleur', 'agence' => 'agence
         <hr>
         <p class="panel__title">Autres offres professionnelles</p>
         <ul class="linklist">
+          <li><a href="/professionnels/tarifs-professionnels"><strong>Tarifs professionnels</strong></a></li>
           <?php foreach ($pros as $k => $other): if ($k === $key) continue; ?>
           <li><a href="<?= e(pro_path($k)) ?>"><?= e($other['nav']) ?></a></li>
           <?php endforeach; ?>

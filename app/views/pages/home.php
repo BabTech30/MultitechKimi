@@ -9,7 +9,7 @@ $guides = content('guides');
     <div>
       <p class="eyebrow">Montpellier · Lattes · littoral — <?= e(cfg('availability')) ?></p>
       <h1>Dépannage et maintenance multitechnique à Montpellier</h1>
-      <p class="lead">Plomberie, chauffage, climatisation, électricité : <strong>un seul interlocuteur</strong> pour dépanner vos immeubles et vos logements, de jour comme de nuit. Au service des syndics, bailleurs, agences immobilières et particuliers.</p>
+      <p class="lead">Plomberie, chauffage, climatisation, électricité, remise en état après sinistre et petits dépannages : <strong>un seul interlocuteur</strong> pour vos immeubles et vos logements, de jour comme de nuit. Au service des syndics, bailleurs, agences immobilières et particuliers.</p>
       <p class="actions">
         <a class="btn btn--call btn--lg" href="<?= e(tel_href()) ?>"><?= icon('phone') ?> <?= e(cfg('phone_display')) ?></a>
         <a class="btn btn--light btn--lg" href="#demande">Demander une intervention</a>
@@ -17,6 +17,7 @@ $guides = content('guides');
       <?php if (wa_enabled()): ?><p class="wa-line"><a href="<?= e(wa_href()) ?>" target="_blank" rel="noopener"><?= icon('chat') ?> Envoyez une photo de la panne par WhatsApp</a> — nous vous répondons avec un premier avis.</p><?php endif; ?>
       <ul class="chips">
         <li><?= icon('check', 'ico ico--sm') ?> Forfait dépannage <?= (int) cfg('prices.depannage.price') ?> € TTC, déplacement inclus</li>
+        <li><?= icon('check', 'ico ico--sm') ?> Urgences sous <?= e(cfg('urgent_delay')) ?></li>
         <li><?= icon('check', 'ico ico--sm') ?> RGE QualiPAC</li>
         <li><?= icon('check', 'ico ico--sm') ?> Attestation fluides</li>
         <li><?= icon('check', 'ico ico--sm') ?> Assurance décennale</li>
@@ -75,7 +76,7 @@ $guides = content('guides');
       <ul class="features">
         <li><?= icon('clock') ?><div><h3>Astreinte 24h/24 et 7j/7</h3><p>Un numéro prioritaire pour vos gestionnaires, soirs, week-ends et jours fériés compris.</p></div></li>
         <li><?= icon('camera') ?><div><h3>Compte rendu photo</h3><p>Avant/après, cause, suites à prévoir : un document à transférer tel quel au propriétaire ou à l'assureur.</p></div></li>
-        <li><?= icon('euro') ?><div><h3>Tarifs et facturation pros</h3><p>Grille convenue à l'avance, bons de commande, facturation regroupée par immeuble ou par lot.</p></div></li>
+        <li><?= icon('euro') ?><div><h3>Tarifs et facturation pros</h3><p><a href="/professionnels/tarifs-professionnels">Grille publique</a> : taux horaire dès <?= (int) cfg('pro.tiers.contrat.hour') ?> € HT, facturation regroupée par immeuble ou par lot.</p></div></li>
         <li><?= icon('wrench') ?><div><h3>Entretien et remise en état</h3><p>Entretiens obligatoires avec attestations, curage préventif, logements remis en état entre deux locataires.</p></div></li>
       </ul>
     </div>
@@ -103,7 +104,7 @@ $guides = content('guides');
   <div class="container">
     <p class="eyebrow">Tarifs affichés</p>
     <h2 id="prices-title">Vous connaissez le prix avant notre arrivée</h2>
-    <?= view('partials/prices', ['priceKeys' => ['depannage', 'fuite', 'entretien']]) ?>
+    <?= view('partials/prices', ['priceKeys' => ['depannage', 'fuite', 'entretien_clim']]) ?>
     <p class="center"><a class="link-more" href="/tarifs">Voir tous les tarifs <?= icon('arrow', 'ico ico--sm') ?></a></p>
   </div>
 </section>

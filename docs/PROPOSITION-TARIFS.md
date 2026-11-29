@@ -1,9 +1,15 @@
 # Proposition de grille tarifaire 2026-2027
 
-**Statut : proposition à discuter. Rien de ce document n'est publié sur le site.**
-Les seuls prix en ligne restent les vôtres (89 €, 149 €, 119 €, 139 €, 350 €).
-Les chiffres « proposés » ci-dessous sont un point de départ construit à partir du marché local ;
-c'est à vous de les caler sur votre temps réel, vos charges et votre marge.
+**Statut : grille validée par Bastien le 29 novembre 2026 et publiée sur le site**
+(pages `/tarifs` et `/professionnels/tarifs-professionnels`), à une exception près : la ligne
+« gaz traceur » n'a pas été publiée, l'entreprise n'étant pas équipée.
+
+Ce document garde la trace du raisonnement et des repères de marché. Les prix en vigueur se
+modifient à un seul endroit : `app/config.php` (rubriques `prices`, `rates`, `zones`, `pro`).
+
+**Régime de TVA retenu : franchise en base** (« TVA non applicable, art. 293 B du CGI »).
+Les prix particuliers sont affichés TTC, les prix professionnels HT, sans TVA ajoutée.
+Voir la section 7 pour ce qui change le jour où l'entreprise devient redevable de la TVA.
 
 ## 1. Ce que montre le marché local
 
@@ -157,7 +163,14 @@ l'arrêté du 24 janvier 2017 (le texte officiel n'a pas pu être consulté dire
 déplacement et les majorations n'y figurent pas. Faites valider ces points par votre
 expert-comptable ou la CAPEB de l'Hérault ; je ne suis pas juriste.
 
-## 6. Ce qu'il me faut pour finaliser
+## 6. Questions posées avant publication (réponses reçues)
+
+Réponses de Bastien : pas de TVA actuellement, passage en SARL envisagé ; équipé d'un furet
+électrique, d'une caméra d'inspection et d'un nettoyeur haute pression, pas de gaz traceur ;
+grille adoptée ; intervention d'urgence sous 2 à 4 heures selon l'organisation ; objectif de
+500 à 800 € par jour avec 2 à 3 dépannages chez des professionnels.
+
+Questions d'origine :
 
 1. **Votre régime de TVA** : êtes-vous assujetti (vous facturez la TVA) ou en franchise
    (micro-entreprise, « TVA non applicable ») ? Toute la présentation HT / TTC en dépend.
@@ -173,5 +186,24 @@ expert-comptable ou la CAPEB de l'Hérault ; je ne suis pas juriste.
    chiffre d'affaires journalier visez-vous ? C'est ce qui permet de vérifier que le taux horaire
    proposé est rentable pour vous, et pas seulement « dans le marché ».
 
-Dès validation, je publie la grille : page tarifs complète (taux horaire, zones, majorations),
-grille professionnelle sur l'espace pros, et mise à jour des prix cités dans les autres pages.
+## 7. Deux points de vigilance
+
+**L'objectif de 500 à 800 € par jour.** Avec un compte pro, une intervention type de deux heures
+en zone 1 rapporte 40 € de déplacement + 130 € de main-d'œuvre, soit 170 € HT hors pièces.
+Trois interventions de ce type font environ 510 € : le bas de votre objectif est atteignable.
+Pour approcher 800 €, il faut des interventions à plus forte valeur — recherche de fuite en
+copropriété (260 € HT et plus), remise en état après sinistre, entretiens groupés — et le revenu
+récurrent des abonnements d'astreinte (dix immeubles de 40 lots : 1 000 € HT par mois). Suivez
+dans le tableau de bord le montant des demandes gagnées pour vérifier ce point au bout de
+deux ou trois mois, et relevez les taux horaires si la demande suit.
+
+**La TVA.** La franchise en base ne s'applique que sous un plafond de chiffre d'affaires annuel
+(de l'ordre de 37 500 € pour les prestations de services ; chiffre à confirmer avec votre
+comptable). À 500 € par jour, ce plafond est dépassé en quelques mois, et le régime de la
+micro-entreprise l'est aussi dans l'année. Le jour où vous facturez la TVA :
+- les prix professionnels, affichés HT, ne changent pas, mais vos clients paient la TVA en plus
+  (une copropriété ne la récupère pas) ;
+- les prix particuliers, affichés TTC, vous rapportent environ 9 % de moins à prix égal, sauf
+  à les relever ;
+- passez `vat_exempt` à `false` dans `app/config.php` : les mentions du site s'adaptent.
+Anticipez ce passage avec votre comptable en même temps que la création de la SARL.
